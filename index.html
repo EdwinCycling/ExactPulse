@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0057b8">
-  <title>Exact Pulse — Customer Intelligence</title>
+  <title>PMpulse — Customer Intelligence</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -12,84 +12,82 @@
 </head>
 <body>
   <div class="app-shell">
-    <aside class="sidebar" id="sidebar">
-      <a href="#dashboard" class="brand" aria-label="Exact Pulse">
-        <span class="brand-mark"><i></i><i></i><i></i></span>
-        <span class="brand-name">exact<span>pulse</span></span>
-      </a>
-      <nav class="nav">
-        <p class="nav-label">Workspace</p>
-        <a class="nav-link active" href="#dashboard" data-page="dashboard"></a>
-        <p class="nav-label">Entrepreneurs</p>
-        <div class="nav-group">
-          <a class="nav-link" href="#product/finance" data-page="product/finance"></a>
-          <a class="nav-link" href="#product/crm" data-page="product/crm"></a>
-          <a class="nav-link" href="#product/hr" data-page="product/hr"></a>
-          <a class="nav-link" href="#product/payroll" data-page="product/payroll"></a>
-          <a class="nav-link" href="#product/projects" data-page="product/projects"></a>
-          <a class="nav-link" href="#product/expenses" data-page="product/expenses"></a>
-          <a class="nav-link" href="#product/manufacturing" data-page="product/manufacturing"></a>
-          <a class="nav-link" href="#product/commerce" data-page="product/commerce"></a>
-        </div>
-        <p class="nav-label">Accountants</p>
-        <div class="nav-group">
-          <a class="nav-link" href="#product/accounting-practice" data-page="product/accounting-practice"></a>
-          <a class="nav-link" href="#product/client-management" data-page="product/client-management"></a>
-          <a class="nav-link" href="#product/reporting" data-page="product/reporting"></a>
-          <a class="nav-link" href="#product/compliance" data-page="product/compliance"></a>
-          <a class="nav-link" href="#product/advisory" data-page="product/advisory"></a>
-        </div>
-        <p class="nav-label">Intelligence</p>
-        <a class="nav-link" href="#sources" data-page="sources"></a>
-        <a class="nav-link" href="#signals" data-page="signals"></a>
-        <a class="nav-link" href="#roadmap" data-page="roadmap"></a>
-        <a class="nav-link" href="#trends" data-page="trends"></a>
-        <a class="nav-link" href="#insights" data-page="insights"></a>
-        <a class="nav-link" href="#knowledge" data-page="knowledge"></a>
-      </nav>
-      <div class="sidebar-footer">
-        <div class="mini-ai">
-          <span class="ai-orb"></span>
-          <div><strong>Pulse AI</strong><small>7 bronnen verbonden</small></div>
-          <span class="status-dot"></span>
-        </div>
-        <div class="user-card">
-          <div class="avatar">ED</div>
-          <div><strong>Edwin de Vries</strong><small>Chief Product Officer</small></div>
-          <button class="icon-button" id="user-menu" aria-label="Gebruikersmenu">•••</button>
-        </div>
-      </div>
-    </aside>
-
     <div class="main-wrap">
       <header class="topbar">
-        <button class="icon-button menu-toggle" id="menu-toggle" aria-label="Open menu"></button>
-        <div class="global-search">
-          <span id="search-icon"></span>
-          <input id="global-search" type="search" placeholder="Zoek signalen, trends, producten..." autocomplete="off">
-          <kbd>⌘ K</kbd>
-          <div class="search-results" id="search-results"></div>
-        </div>
+        <a href="#dashboard" class="exact-wordmark" aria-label="PMpulse">=Pulse</a>
+        <button class="exact-context" id="exact-context" aria-haspopup="menu" aria-expanded="false">
+          <span class="app-logo-icon" id="context-app-icon"></span>
+          <strong>PMpulse</strong>
+          <span class="context-chevron">⌄</span>
+        </button>
+        <nav class="exact-topnav" aria-label="Hoofdnavigatie">
+          <a href="#dashboard" data-top-page="dashboard">Dashboard</a>
+          <button id="open-entrepreneurs">Entrepreneurs</button>
+          <button id="open-accountants">Accountants</button>
+          <a href="#signals" data-top-page="signals">Customer Signals</a>
+          <a href="#roadmap" data-top-page="roadmap">Roadmap</a>
+          <a href="#trends" data-top-page="trends">Trends</a>
+          <button id="open-intelligence">Intelligence</button>
+        </nav>
         <div class="top-actions">
           <span class="live-status"><i></i> Live data</span>
-          <button class="btn btn-sm journey-launch-button" id="journey-launcher" title="Start Manufacturing journey"><span aria-hidden="true">▶</span> <span>Start journey</span></button>
-          <button class="setting-button language-toggle" id="language-toggle" aria-label="Wissel taal"><span>NL</span><i>/</i><span>EN</span></button>
-          <button class="icon-button" id="theme-toggle" aria-label="Schakel donkere modus"></button>
+          <button class="icon-button" id="search-toggle" aria-label="Open zoeken" title="Zoeken"></button>
+          <button class="icon-button agent-toggle" id="agent-toggle" aria-label="Open Pulse Agent" title="Open Pulse Agent"></button>
           <button class="icon-button notification-button" id="notifications" aria-label="Meldingen"></button>
-          <button class="avatar top-avatar" id="profile-button" aria-label="Profiel">ED</button>
+          <button class="avatar top-avatar" id="profile-button" aria-label="Profiel" aria-haspopup="menu" aria-expanded="false">ED</button>
         </div>
       </header>
+      <div class="global-search search-popover" id="search-popover" hidden>
+        <span id="search-icon"></span>
+        <input id="global-search" type="search" placeholder="Zoek signalen, trends, producten..." autocomplete="off">
+        <button class="search-close" id="search-close" aria-label="Sluit zoeken">×</button>
+        <div class="search-results" id="search-results"></div>
+      </div>
+      <nav class="exact-mega-menu" id="exact-mega-menu" aria-label="PMpulse domeinnavigatie" hidden></nav>
+      <section class="app-context-menu" id="app-context-menu" role="menu" aria-label="PMpulse applicatiemenu" hidden>
+        <div class="app-context-head">
+          <span class="app-logo-icon" id="menu-app-icon"></span>
+          <div><strong>PMpulse</strong><small>Customer Intelligence workspace</small></div>
+        </div>
+        <button class="app-context-walkthrough" id="start-mark-journey" role="menuitem">
+          <span class="walkthrough-menu-icon">▶</span>
+          <span><strong>Walkthrough Mark de Jong</strong><small>Volg een Senior Product Manager Manufacturing van 08:00 tot 08:30. Ontdek trends, bewijs, roadmapadvies en het opportunity report.</small></span>
+          <i>›</i>
+        </button>
+        <button class="app-context-row" data-context-action="about" role="menuitem">
+          <strong>Over PMpulse</strong><small>Demoplatform, mockdata en productgebieden</small>
+        </button>
+      </section>
+      <section class="profile-menu" id="profile-menu" role="menu" aria-label="Profielmenu" hidden>
+        <div class="profile-menu-head">
+          <div class="avatar profile-menu-avatar">ED</div>
+          <div><strong>Edwin de Vries</strong><a href="#profile" data-profile-action="profile">Chief Product Officer</a></div>
+        </div>
+        <button class="profile-menu-row" data-profile-action="profile" role="menuitem">
+          <span class="profile-action-icon" id="profile-icon"></span><strong>Mijn profiel</strong>
+        </button>
+        <button class="profile-menu-row profile-menu-theme" id="profile-theme-toggle" role="menuitem">
+          <span class="profile-action-icon" id="profile-theme-icon"></span><strong>Donkere modus</strong><span class="profile-switch"><i></i></span>
+        </button>
+        <button class="profile-menu-row" id="profile-language-toggle" role="menuitem">
+          <span class="profile-action-icon profile-language-icon" aria-hidden="true">A</span><strong>Taal</strong><span class="profile-language-value">NL</span>
+        </button>
+        <button class="profile-menu-row" data-profile-action="settings" role="menuitem">
+          <span class="profile-action-icon" id="profile-settings-icon"></span><strong>Accountinstellingen</strong>
+        </button>
+        <div class="profile-menu-divider"></div>
+        <button class="profile-menu-row" data-profile-action="logout" role="menuitem">
+          <span class="profile-action-icon" id="profile-logout-icon"></span><strong>Uitloggen</strong>
+        </button>
+      </section>
 
       <main id="app" tabindex="-1"></main>
     </div>
   </div>
 
-  <button class="chat-launcher" id="chat-launcher" aria-label="Open Pulse AI">
-    <span id="chat-launcher-icon"></span><span>Vraag Pulse AI</span><i></i>
-  </button>
-  <section class="chat-panel" id="chat-panel" aria-label="Pulse AI chat">
+  <section class="chat-panel" id="chat-panel" aria-label="Pulse Agent chat">
     <header>
-      <div class="chat-title"><span class="ai-orb"></span><div><strong>Pulse AI</strong><small>Uw customer intelligence adviseur</small></div></div>
+      <div class="chat-title"><span class="ai-orb"></span><div><strong>Pulse Agent</strong><small>Uw customer intelligence adviseur</small></div></div>
       <button class="icon-button" id="chat-close" aria-label="Sluit chat">×</button>
     </header>
     <div class="chat-messages" id="chat-messages"></div>

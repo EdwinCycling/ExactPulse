@@ -1,6 +1,6 @@
-# Exact Pulse
+# PMpulse
 
-Exact Pulse is een fictief, volledig interactief customer-intelligenceplatform in Exact Online-stijl. De applicatie combineert klantvragen, supportcases, ideeën, productgebruik en klantfeedback tot trends, productinzichten en onderbouwde roadmapaanbevelingen.
+PMpulse is een fictief, volledig interactief customer-intelligenceplatform in een compacte enterprise-stijl. De applicatie combineert klantvragen, supportcases, ideeën, productgebruik en klantfeedback tot trends, productinzichten en onderbouwde roadmapaanbevelingen.
 
 > Alle namen, organisaties, signalen, e-mails, gebruikers, scores en analyses zijn fictief en bedoeld voor demonstratie.
 
@@ -8,7 +8,12 @@ Exact Pulse is een fictief, volledig interactief customer-intelligenceplatform i
 
 - Dashboard met AI-briefing, KPI's, trends en productprioriteiten
 - Twee hoofdklantgroepen: **Entrepreneurs** en **Accountants**
-- 13 Exact Online-domeinpagina's
+- 13 domeinpagina's voor Entrepreneurs en Accountants
+- Volledige topbarmenustructuur met PMpulse-, Entrepreneurs-, Accountants- en Intelligence-dropdowns
+- Vast gedockte Pulse Agent via het vraagtekenicoon
+- Welkomstmodal over de volledig geladen Dashboard-start
+- Profielmenu met taal- en themavoorkeuren
+- Persistente basisinstellingen via `pmpulse-preferences`-cookie en lokale fallback
 - 10.000 AI-vragen, 5.000 supportcases, 3.000 ideeën en 500 klantprofielen
 - Dynamische zoekfunctie, filters en sortering
 - Click-through signalen met AI-samenvatting, bronnen, voorbeeldmails en vragen
@@ -40,7 +45,7 @@ Het project gebruikt geen runtime-dependencies. De applicatie kan ook rechtstree
 ```text
 .
 |-- index.html             # Applicatieshell, navigatie, chat, modal en journeylaag
-|-- styles.css             # Responsive design, Exact-stijl, dark mode en tour-stijlen
+|-- styles.css             # Responsive enterprise-design, dark mode en tour-stijlen
 |-- app.js                 # Data-generator, routes, pagina's, AI, popups en interacties
 |-- server.js              # Dependency-vrije lokale HTTP-server
 |-- package.json

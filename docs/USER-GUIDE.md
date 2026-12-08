@@ -43,7 +43,7 @@ Dit is bedoeld om een roadmapvoorstel richting CPO, MT of developmentteams te on
 
 ## 5. Manufacturing journey starten
 
-Klik in de topbar op **Start journey**, of op de Manufacturing-pagina op **Bekijk Mark's journey**. De tour doorloopt:
+Open in de topbar het applicatiemenu via **PMpulse** en kies **Walkthrough Mark de Jong**. Het menu geeft vooraf uitleg over het 08:00–08:30 Manufacturing-scenario. De tour doorloopt:
 
 1. 08:00 Dashboard
 2. 08:05 Trend Analyse
@@ -87,6 +87,8 @@ Open **Customer Signals**:
 4. Kies de sorteervolgorde.
 5. Klik een kaart voor details.
 
+Gebruik het vergrootglaspictogram in de topbar om de brede zoekbalk te openen. `Ctrl/Cmd + K` opent dezelfde zoekfunctie.
+
 ## 9. Data controleren
 
 Open **Databronnen** om per connector recordvolume, kwaliteit, laatste sync en status te bekijken. Gebruik:
@@ -97,9 +99,10 @@ Open **Databronnen** om per connector recordvolume, kwaliteit, laatste sync en s
 
 ## 10. Taal en thema wijzigen
 
-- Klik `NL / EN` in de topbar om van taal te wisselen.
-- Klik het maan-/zonpictogram voor dark of light mode.
-- Licht is de standaard; beide voorkeuren blijven lokaal opgeslagen.
+- Klik op de initialen `ED`.
+- Kies **Taal** om tussen Nederlands en Engels te wisselen.
+- Gebruik **Donkere modus** om dark of light mode in te schakelen.
+- Licht is de standaard. Taal en thema worden in de cookie `pmpulse-preferences` opgeslagen en bij de volgende start hersteld; een lokale fallback ondersteunt directe bestandsweergave.
 
 ## Toetsenbord
 

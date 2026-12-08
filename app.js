@@ -7,11 +7,15 @@ const iconPaths = {
   onboarding: '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
   bell: '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/>',
+  help: '<circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.6 2.6 0 1 1 4.5 1.8c-1.2 1-2.1 1.4-2.1 3"/><path d="M12 17h.01"/>',
   message: '<path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4Z"/>',
   spark: '<path d="m12 2 1.7 5.3L19 9l-5.3 1.7L12 16l-1.7-5.3L5 9l5.3-1.7Z"/><path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8Z"/>',
   ticket: '<path d="M3 9V5h18v4a3 3 0 0 0 0 6v4H3v-4a3 3 0 0 0 0-6Z"/><path d="M13 5v3M13 11v2M13 16v3"/>',
   bulb: '<path d="M9 18h6M10 22h4"/><path d="M8.5 14.5A7 7 0 1 1 15.5 14.5c-1 .8-1.5 1.5-1.5 2.5h-4c0-1-.5-1.7-1.5-2.5Z"/>',
   users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2 2-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5v.2h-2.8v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1-2-2 .1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1h-.2v-2.8h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9L7 8.2l2-2 .1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.5v-.2h2.8v.2a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1 2 2-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.5 1h.2V14h-.2a1.7 1.7 0 0 0-1.5 1Z"/>',
+  logout: '<path d="M10 17l5-5-5-5M15 12H3"/><path d="M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"/>',
   arrow: '<path d="m9 18 6-6-6-6"/>',
   arrowUp: '<path d="m6 15 6-6 6 6"/>',
   eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
@@ -45,8 +49,27 @@ const productSlugNames = {
 };
 const productName = slug => productSlugNames[slug.toLowerCase()] || titleCase(slug);
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
-let currentLanguage = localStorage.getItem('exact-pulse-language') || 'nl';
-let currentTheme = localStorage.getItem('exact-pulse-theme') || 'light';
+function getCookie(name){
+  const prefix=`${name}=`;
+  return document.cookie.split(';').map(part=>part.trim()).find(part=>part.startsWith(prefix))?.slice(prefix.length) || '';
+}
+function readBasePreferences(){
+  try{
+    const stored=getCookie('pmpulse-preferences');
+    return stored?JSON.parse(decodeURIComponent(stored)):{};
+  }catch{
+    return {};
+  }
+}
+const storedPreferences=readBasePreferences();
+let currentLanguage = storedPreferences.language || localStorage.getItem('pmpulse-language') || 'nl';
+let currentTheme = storedPreferences.theme || localStorage.getItem('pmpulse-theme') || 'light';
+function persistBasePreferences(){
+  const preferences=encodeURIComponent(JSON.stringify({language:currentLanguage,theme:currentTheme}));
+  document.cookie=`pmpulse-preferences=${preferences}; Max-Age=31536000; Path=/; SameSite=Lax`;
+  localStorage.setItem('pmpulse-language',currentLanguage);
+  localStorage.setItem('pmpulse-theme',currentTheme);
+}
 const originalText = new WeakMap();
 const translations = {
   'Workspace':'Workspace','Entrepreneurs':'Entrepreneurs','Accountants':'Accountants','Intelligence':'Intelligence',
@@ -56,6 +79,7 @@ const translations = {
   'AI Weekoverzicht':'AI weekly summary','Deze week zijn 14 belangrijke signalen gevonden.':'14 important signals were found this week.',
   'Pulse AI analyseerde 17.452 signalen uit zeven bronnen. De drie belangrijkste verschuivingen vragen om aandacht van productteams.':'Pulse AI analyzed 17,452 signals across seven sources. The three most important shifts need attention from product teams.',
   'Bekijk aanbevelingen':'View recommendations','Hoe is dit berekend?':'How is this calculated?','Vraag Pulse AI':'Ask Pulse AI',
+  'Mijn profiel':'My profile','Donkere modus':'Dark mode','Accountinstellingen':'Account settings','Uitloggen':'Log out','Taal':'Language',
   'Start journey':'Start journey','Show Evidence':'Show Evidence','Bekijk Mark’s journey':'View Mark’s journey',
   'Generate Opportunity Report':'Generate Opportunity Report','Product Opportunity Report':'Product Opportunity Report',
   'Werkorderplanning en capaciteit':'Work order planning and capacity','Stuklijsten inrichten':'BOM setup',
@@ -137,8 +161,10 @@ const translations = {
 const translate = text => currentLanguage === 'en' ? (translations[text.trim()] || text) : text;
 function applyLanguage() {
   document.documentElement.lang=currentLanguage;
-  localStorage.setItem('exact-pulse-language',currentLanguage);
+  persistBasePreferences();
   document.querySelectorAll('#language-toggle span').forEach(span=>span.classList.toggle('selected',span.textContent.toLowerCase()===currentLanguage));
+  const profileLanguage=document.querySelector('.profile-language-value');
+  if(profileLanguage)profileLanguage.textContent=currentLanguage.toUpperCase();
   localizeInterface(document);
   const search=document.getElementById('global-search');
   if(search) search.placeholder=currentLanguage==='en'?'Search signals, trends, products...':'Zoek signalen, trends, producten...';
@@ -172,13 +198,17 @@ function localizeInterface(root=document) {
 }
 function applyTheme() {
   document.documentElement.dataset.theme=currentTheme;
-  localStorage.setItem('exact-pulse-theme',currentTheme);
+  persistBasePreferences();
   const button=document.getElementById('theme-toggle');
   if(button){
     button.innerHTML=svg(currentTheme==='light'?'moon':'sun');
     button.setAttribute('aria-label',currentLanguage==='en' ? (currentTheme==='light'?'Enable dark mode':'Enable light mode') : (currentTheme==='light'?'Schakel donkere modus in':'Schakel lichte modus in'));
     button.title=currentLanguage==='en' ? (currentTheme==='light'?'Dark mode':'Light mode') : (currentTheme==='light'?'Donkere modus':'Lichte modus');
   }
+  const profileSwitch=document.querySelector('.profile-switch');
+  profileSwitch?.classList.toggle('on',currentTheme==='dark');
+  const profileThemeIcon=document.getElementById('profile-theme-icon');
+  if(profileThemeIcon)profileThemeIcon.innerHTML=svg(currentTheme==='dark'?'sun':'moon');
 }
 
 const productMeta = {
@@ -343,7 +373,7 @@ function exampleEmails(problem, count = 10) {
     return {
       subject: `${i % 3 === 0 ? 'Probleem met' : i % 3 === 1 ? 'Vraag over' : 'Frustratie rond'} ${problem.title.toLowerCase()}`,
       company: companies[(problem.id * 3 + i) % companies.length],
-      body: `Beste Exact,\n\n${intro.replace('{product}', problem.product === 'All' ? 'de Exact-producten' : problem.product).replace('{issue}', problem.description.toLowerCase()).replace('{topic}', problem.title.toLowerCase())}\n\n${i % 2 ? 'Kunt u aangeven wat de juiste werkwijze is, of wanneer hier een productverbetering voor komt?' : 'Dit kost ons elke week tijd en zorgt bij managers voor onzekerheid. Graag ontvangen we een voorstel.'}\n\nMet vriendelijke groet,\n${pick(['Marieke Jansen', 'Thomas van Dijk', 'Sanne de Groot', 'Jeroen Willems', 'Anouk Bakker'])}\n${companies[(problem.id + i) % companies.length]}`
+      body: `Beste PMpulse,\n\n${intro.replace('{product}', problem.product === 'All' ? 'de PMpulse-domeinen' : problem.product).replace('{issue}', problem.description.toLowerCase()).replace('{topic}', problem.title.toLowerCase())}\n\n${i % 2 ? 'Kunt u aangeven wat de juiste werkwijze is, of wanneer hier een productverbetering voor komt?' : 'Dit kost ons elke week tijd en zorgt bij managers voor onzekerheid. Graag ontvangen we een voorstel.'}\n\nMet vriendelijke groet,\n${pick(['Marieke Jansen', 'Thomas van Dijk', 'Sanne de Groot', 'Jeroen Willems', 'Anouk Bakker'])}\n${companies[(problem.id + i) % companies.length]}`
     };
   });
 }
@@ -379,10 +409,16 @@ function setupNavigation() {
       link.innerHTML = `${svg(icon)}<span>${label}</span>${page === 'signals' ? '<i class="nav-badge">17.4k</i>' : ''}`;
     }
   });
-  document.getElementById('menu-toggle').innerHTML = svg('menu');
   document.getElementById('notifications').innerHTML = svg('bell');
+  document.getElementById('agent-toggle').innerHTML = svg('help');
+  document.getElementById('profile-icon').innerHTML = svg('user');
+  document.getElementById('profile-theme-icon').innerHTML = svg('moon');
+  document.getElementById('profile-settings-icon').innerHTML = svg('settings');
+  document.getElementById('profile-logout-icon').innerHTML = svg('logout');
   document.getElementById('search-icon').innerHTML = svg('search');
-  document.getElementById('chat-launcher-icon').innerHTML = svg('spark');
+  document.getElementById('search-toggle').innerHTML = svg('search');
+  document.getElementById('context-app-icon').innerHTML = svg('signal');
+  document.getElementById('menu-app-icon').innerHTML = svg('signal');
   applyTheme();
   applyLanguage();
 }
@@ -412,6 +448,7 @@ function route() {
   const hash = location.hash.slice(1) || 'dashboard';
   const [page, detail] = hash.split('/');
   document.querySelectorAll('.nav-link').forEach(link => link.classList.toggle('active', link.dataset.page === (page === 'product' ? `product/${detail}` : page)));
+  document.querySelectorAll('[data-top-page]').forEach(link => link.classList.toggle('active', link.dataset.topPage === page));
   if (page === 'dashboard') renderDashboard();
   else if (page === 'sources') renderDataSources();
   else if (page === 'signals') renderSignals();
@@ -423,6 +460,9 @@ function route() {
   else if (page === 'knowledge') renderKnowledgeHub();
   else if (page === 'product') renderProduct(detail);
   else renderDashboard();
+  closeMegaMenu();
+  closeProfileMenu();
+  closeAppContextMenu();
   document.getElementById('app').focus({ preventScroll: true });
   localizeInterface(document.getElementById('app'));
   window.scrollTo(0, 0);
@@ -469,7 +509,7 @@ function renderDashboard() {
   ];
   const dashboardProblems = problems.slice().sort((a, b) => b.score - a.score).slice(0, 5);
   document.getElementById('app').innerHTML = `
-    ${pageHeader('Goedemorgen Edwin', 'Dit is wat uw klanten deze week belangrijk vinden.', `<button class="btn" data-action="export">${svg('download')} Exporteer overzicht</button><button class="btn btn-primary" id="ask-ai">${svg('spark')} Vraag Pulse AI</button>`)}
+    ${pageHeader('Goedemorgen Edwin', 'Dit is wat uw klanten deze week belangrijk vinden.', `<button class="btn" data-action="export">${svg('download')} Exporteer overzicht</button>`)}
     <section class="ai-summary">
       <div>
         <div class="summary-eyebrow"><span></span> AI Weekoverzicht</div>
@@ -518,7 +558,6 @@ function priorityTable(list) {
 }
 function bindDashboard() {
   document.getElementById('chart-period')?.addEventListener('change', e => document.querySelector('.chart-wrap').innerHTML = renderLineChart(e.target.value));
-  document.getElementById('ask-ai')?.addEventListener('click', openChat);
 }
 
 function renderSignals(initialType = 'all') {
@@ -678,7 +717,7 @@ function renderProduct(slug) {
   ];
   const color=p.color;
   document.getElementById('app').innerHTML=`
-    <section class="product-hero" style="--product-color:${color}"><div><div class="product-heading"><span class="product-icon">${svg(p.icon)}</span><div><h1>${key}</h1><p>${p.group} · ${p.areas.join(' · ')}</p></div></div><p class="product-description">${p.description} Pulse AI combineert adoptiedata, onboardingcohorten en klantsignalen uit zeven bronnen.</p><div style="margin-top:17px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary" id="product-chat">${svg('spark')} Vraag over ${key}</button><button class="btn generate-page" data-product="${key}">${svg('book')} ${key==='Manufacturing'?'Generate Opportunity Report':'Generate Product Page'}</button>${key==='Manufacturing'?`<button class="btn" id="manufacturing-journey">${svg('target')} Bekijk Mark’s journey</button>`:''}</div></div><div class="health-ring"><div class="health-circle" style="--score:${p.score}"><div style="text-align:center;position:relative"><strong>${p.score}</strong><small style="display:block">DOMEIN HEALTH</small></div></div><p>${p.score>=90?'Uitstekend':'Gezond'} · <span style="color:var(--green)">↑ ${p.trend}% deze maand</span></p></div></section>
+    <section class="product-hero" style="--product-color:${color}"><div><div class="product-heading"><span class="product-icon">${svg(p.icon)}</span><div><h1>${key}</h1><p>${p.group} · ${p.areas.join(' · ')}</p></div></div><p class="product-description">${p.description} Pulse AI combineert adoptiedata, onboardingcohorten en klantsignalen uit zeven bronnen.</p><div style="margin-top:17px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary" id="product-chat">${svg('spark')} Vraag over ${key}</button><button class="btn generate-page" data-product="${key}">${svg('book')} ${key==='Manufacturing'?'Generate Opportunity Report':'Generate Product Page'}</button></div></div><div class="health-ring"><div class="health-circle" style="--score:${p.score}"><div style="text-align:center;position:relative"><strong>${p.score}</strong><small style="display:block">DOMEIN HEALTH</small></div></div><p>${p.score>=90?'Uitstekend':'Gezond'} · <span style="color:var(--green)">↑ ${p.trend}% deze maand</span></p></div></section>
     <section class="stats-strip">
       <div><small>Actieve klanten</small><strong>${fmt(p.customers)}</strong><span>↑ ${p.trend}% maand-op-maand</span></div>
       <div><small>Actieve gebruikers</small><strong>${fmt(p.active)}</strong><span>${Math.round(p.active/p.users*100)}% regelmatige adoptie</span></div>
@@ -697,7 +736,6 @@ function renderProduct(slug) {
     <section class="card"><div class="card-header"><div class="card-title"><h2>Roadmap aanbevelingen</h2><p>Automatisch onderbouwde adviezen voor ${key}</p></div><span class="tiny-pill">${relevant.length} aanbevelingen</span></div><div class="recommendation-list card-body">${relevant.slice(0,3).map((r,i)=>`<article class="recommendation" data-open-problem="${r.id}" style="box-shadow:none"><div class="rec-rank">${i+1}</div><div><h3>${key==='Manufacturing'&&i===0?'Manufacturing Planning Assistant':`Vereenvoudig ${p.areas[i%p.areas.length]}`}</h3><p>${r.description} Pulse AI verwacht hiermee ${4+i*1.5}% hogere ${i===0?'activatie':'adoptie'}.</p><div class="source-chips"><span class="source-chip">${r.ideas} ideeën</span><span class="source-chip">${r.questions} AI-vragen</span><span class="source-chip">${r.support} supportcases</span>${r.usage?`<span class="source-chip">${fmt(r.usage)} sessies</span>`:''}</div></div><div class="rec-impact"><small>AI confidence</small><div class="confidence-value">${r.confidence}%</div><button class="explain-btn" data-action="explain" data-id="${r.id}" style="margin-top:10px">${svg('eye')} Show Evidence</button></div></article>`).join('')}</div></section>`;
   document.getElementById('product-chat').addEventListener('click',()=>{openChat();sendChat(`Wat zijn de belangrijkste problemen in ${key}?`);});
   aiQuestions.forEach((question,i)=>document.getElementById(`domain-question-${i}`)?.addEventListener('click',()=>{openChat();sendChat(question);}));
-  document.getElementById('manufacturing-journey')?.addEventListener('click',startJourney);
 }
 
 function renderOnboarding() {
@@ -747,7 +785,7 @@ function renderKnowledgeHub() {
   ];
   document.getElementById('app').innerHTML=`
     ${pageHeader('Knowledge Hub','Gestructureerde playbooks, methodieken en domeinkennis voor productteams.',`<div class="search-field" style="min-width:260px">${svg('search')}<input id="knowledge-search" placeholder="Zoek in playbooks..."></div>`)}
-    <section class="ai-summary" style="grid-template-columns:1fr 300px;margin-bottom:22px"><div><div class="summary-eyebrow"><span></span> Gedeeld productbegrip</div><h2>Van klanttaal naar consistente producttaal.</h2><p>Ontdek de oplossingsdomeinen, meetmethoden en interpretatiekaders achter Exact Pulse. Alle inhoud is opgebouwd uit twee jaar fictieve klantobservaties.</p></div><div class="summary-insights"><div class="summary-insight"><span class="insight-icon">${svg('book')}</span><div><small>Kennisbasis</small><strong>13 domeinen · 6 playbooks · 184 onderwerpen</strong></div></div></div></section>
+    <section class="ai-summary" style="grid-template-columns:1fr 300px;margin-bottom:22px"><div><div class="summary-eyebrow"><span></span> Gedeeld productbegrip</div><h2>Van klanttaal naar consistente producttaal.</h2><p>Ontdek de oplossingsdomeinen, meetmethoden en interpretatiekaders achter PMpulse. Alle inhoud is opgebouwd uit twee jaar fictieve klantobservaties.</p></div><div class="summary-insights"><div class="summary-insight"><span class="insight-icon">${svg('book')}</span><div><small>Kennisbasis</small><strong>13 domeinen · 6 playbooks · 184 onderwerpen</strong></div></div></div></section>
     <div class="signal-feed" id="knowledge-list">${collections.map((c,i)=>`<article class="signal-card" data-knowledge-title="${c[0].toLowerCase()}"><div class="signal-card-top"><span class="source-icon" style="--source-color:${productMeta[c[1]]?.color||'#0057b8'};--source-bg:#edf5ff">${svg(c[3])}</span><div><strong>${c[1]}</strong><small>Bijgewerkt ${i+1} ${i?'dagen':'dag'} geleden</small></div></div><h3>${c[0]}</h3><p>${c[2]}</p><div class="signal-meta"><span>${svg('book')} Playbook</span><span>${svg('clock')} ${8+i*2} min lezen</span><button class="explain-btn" data-knowledge-open="${i}">Open playbook ${svg('arrow')}</button></div></article>`).join('')}</div>`;
   document.getElementById('knowledge-search').addEventListener('input',e=>{
     document.querySelectorAll('[data-knowledge-title]').forEach(card=>card.style.display=card.dataset.knowledgeTitle.includes(e.target.value.toLowerCase())?'':'none');
@@ -821,7 +859,7 @@ function generateProductPage(product) {
   modalShell(isManufacturing?'Product Opportunity Report — Manufacturing':`${key} productpagina genereren`, 'Gegenereerd met Pulse AI uit de actuele customer intelligence',[],`
     <div class="generated-page">
       <span class="eyebrow">${isManufacturing?'Product Opportunity Report · Concept':'AI-Gegenereerde productpagina'}</span>
-      <h1>${isManufacturing?'Manufacturing Planning Assistant':'Exact '+key+': meer grip, minder handwerk'}</h1>
+      <h1>${isManufacturing?'Manufacturing Planning Assistant':'PMpulse '+key+': meer grip, minder handwerk'}</h1>
       <p>${p.description} Built around customer evidence from ${fmt(p.users)} active users, ${fmt(p.questions)} recent AI questions and ${fmt(p.support)} support interactions.</p>
       <div style="display:flex;gap:10px;margin:17px 0 5px"><span class="tiny-pill">${p.score}/100 health score</span><span class="tiny-pill">${pct(p.trend)} adoptiegroei</span><span class="tiny-pill">${p.ideas} ideeën</span></div>
       <div class="generated-columns">
@@ -839,8 +877,32 @@ function generateProductPage(product) {
 function closeModal() {
   document.getElementById('modal-backdrop').hidden=true;
   document.getElementById('modal-backdrop').classList.remove('journey-modal');
+  document.getElementById('modal-backdrop').classList.remove('welcome-backdrop');
+  document.getElementById('modal').classList.remove('welcome-modal');
   document.body.style.overflow='';
   activeModalProblem=null;
+}
+function showWelcomeModal(){
+  const english=currentLanguage==='en';
+  modalShell(english?'Welcome to PMpulse':'Welkom bij PMpulse','Customer Intelligence workspace',[],`
+    <div class="welcome-hero">
+      <span class="welcome-logo">${svg('signal')}</span>
+      <span class="welcome-kicker">${english?'PMpulse is ready':'PMpulse is klaar'}</span>
+      <h1>${english?'Good morning Edwin.':'Goedemorgen Edwin.'}</h1>
+      <p>${english?'Your dashboard has been updated with the latest customer questions, trends, evidence and roadmap priorities. PMpulse found 14 important signals that deserve attention today.':'Uw dashboard is bijgewerkt met de nieuwste klantvragen, trends, evidence en roadmapprioriteiten. PMpulse heeft 14 belangrijke signalen gevonden die vandaag aandacht verdienen.'}</p>
+      <div class="welcome-highlights">
+        <div><strong>17.452</strong><span>${english?'customer signals':'klantsignalen'}</span></div>
+        <div><strong>14</strong><span>${english?'important insights':'belangrijke inzichten'}</span></div>
+        <div><strong>13</strong><span>${english?'active domains':'domeinen actief'}</span></div>
+      </div>
+      <div class="welcome-actions">
+        <button class="btn btn-primary" data-action="close-modal">${english?'Start on Dashboard':'Start op Dashboard'} ${svg('arrow')}</button>
+        <button class="btn" id="welcome-journey">${svg('target')} ${english?'View Mark walkthrough':'Bekijk walkthrough Mark'}</button>
+      </div>
+    </div>`);
+  document.getElementById('modal-backdrop').classList.add('welcome-backdrop');
+  document.getElementById('modal').classList.add('welcome-modal');
+  document.getElementById('welcome-journey').addEventListener('click',()=>{closeModal();startJourney();});
 }
 
 const cannedAnswers = {
@@ -875,16 +937,21 @@ function answerChat(text) {
 function openChat() {
   const panel=document.getElementById('chat-panel');
   panel.classList.add('open');
-  document.getElementById('chat-launcher').style.display='none';
+  document.body.classList.add('agent-docked');
+  document.getElementById('agent-toggle').classList.add('active');
   document.getElementById('chat-input').focus();
   if(!document.querySelector('.chat-message')) {
-    document.getElementById('chat-messages').innerHTML=currentLanguage==='en' ? `<div class="chat-message ai"><strong>Good morning Edwin.</strong><br>I have 17,452 recent customer signals from Idea Board, in-app usage, support and AI questions. What would you like to know?</div>` : `<div class="chat-message ai"><strong>Goedemorgen Edwin.</strong><br>Ik heb 17.452 recente klant-signalen beschikbaar uit Idea Board, In-App Usage, support en AI-vragen. Wat wilt u weten?</div>`;
+    document.getElementById('chat-messages').innerHTML=currentLanguage==='en' ? `<div class="chat-message ai agent-welcome"><span class="agent-welcome-glyph">✦</span><strong>Hello! I am Pulse Agent.</strong><p>I have 17,452 recent customer signals available. Ask me about trends, problems, evidence or roadmap priorities.</p></div>` : `<div class="chat-message ai agent-welcome"><span class="agent-welcome-glyph">✦</span><strong>Hallo! Ik ben Pulse Agent.</strong><p>Ik heb 17.452 recente klantsignalen beschikbaar. Vraag naar trends, klantproblemen, bewijs of roadmapprioriteiten.</p></div>`;
     const suggestions=currentLanguage==='en'?['Largest customer problems?','Fastest-rising trends','Why improve onboarding?','Domains with highest adoption']:['Grootste klantproblemen?','Snelst stijgende trends','Waarom onboarding verbeteren?','Producten met hoogste adoptie'];
     document.getElementById('chat-suggestions').innerHTML=suggestions.map(q=>`<button>${q}</button>`).join('');
   }
   localizeInterface(document.getElementById('chat-panel'));
 }
-function closeChat(){document.getElementById('chat-panel').classList.remove('open');document.getElementById('chat-launcher').style.display='flex';}
+function closeChat(){
+  document.getElementById('chat-panel').classList.remove('open');
+  document.body.classList.remove('agent-docked');
+  document.getElementById('agent-toggle').classList.remove('active');
+}
 async function sendChat(value) {
   const input=document.getElementById('chat-input');
   const text=(value||input.value).trim();
@@ -904,8 +971,8 @@ let journeyIndex=0;
 const journeySteps=[
   {
     time:'08:00', title:'Open Dashboard', target:()=>document.querySelector('.ai-summary'), hash:'#dashboard',
-    text:'Mark de Jong, Senior Product Manager Manufacturing, opent Exact Pulse. Pulse AI vat 4 prioritaire Manufacturing-trends samen en benoemt werkorderplanning, stuklijsten, capaciteit en geavanceerde planning.',
-    en:'Mark de Jong, Senior Product Manager Manufacturing, opens Exact Pulse. Pulse AI summarizes four priority trends around work order planning, BOMs, capacity and advanced planning.'
+    text:'Mark de Jong, Senior Product Manager Manufacturing, opent PMpulse. Pulse AI vat 4 prioritaire Manufacturing-trends samen en benoemt werkorderplanning, stuklijsten, capaciteit en geavanceerde planning.',
+    en:'Mark de Jong, Senior Product Manager Manufacturing, opens PMpulse. Pulse AI summarizes four priority trends around work order planning, BOMs, capacity and advanced planning.'
   },
   {
     time:'08:05', title:'Trend Analyse', target:()=>document.querySelectorAll('#app .section-grid')[0]?.querySelectorAll('.card')[1], hash:'#product/manufacturing',
@@ -998,12 +1065,27 @@ function searchGlobal(query) {
   const q=query.toLowerCase();
   const results=[
     ...problems.filter(p=>`${p.title} ${p.description}`.toLowerCase().includes(q)).slice(0,5).map(p=>({type:'problem',id:p.id,title:p.title,sub:`Klantprobleem · ${p.product} · ${pct(p.trend)}`,icon:'problem'})),
-    ...products.filter(p=>p.toLowerCase().includes(q)).map(p=>({type:'product',id:p,title:`Exact ${p}`,sub:'Productpagina · Customer intelligence',icon:'briefcase'})),
+    ...products.filter(p=>p.toLowerCase().includes(q)).map(p=>({type:'product',id:p,title:`PMpulse ${p}`,sub:'Productpagina · Customer intelligence',icon:'briefcase'})),
     ...['Dashboard','Roadmap Advisor','Onboarding Analyse','Customer Signals'].filter(p=>p.toLowerCase().includes(q)).map(p=>({type:'page',id:p,title:p,sub:'Navigatie',icon:'dashboard'}))
   ].slice(0,8);
   el.innerHTML=results.length?results.map(r=>`<button class="search-result" data-search-type="${r.type}" data-search-id="${r.id}"><span class="result-icon">${svg(r.icon)}</span><span style="flex:1"><strong style="font-size:11px">${r.title}</strong><small>${r.sub}</small></span>${svg('arrow')}</button>`).join(''):`<div class="empty-state" style="padding:25px"><strong>Geen resultaten</strong><p>Probeer een productnaam of onderwerp.</p></div>`;
   el.classList.add('open');
   localizeInterface(el);
+}
+function openSearchPopover(){
+  closeMegaMenu();
+  closeProfileMenu();
+  const popover=document.getElementById('search-popover');
+  popover.hidden=false;
+  document.getElementById('search-toggle').classList.add('active');
+  setTimeout(()=>document.getElementById('global-search').focus(),0);
+}
+function closeSearchPopover(){
+  const popover=document.getElementById('search-popover');
+  if(!popover)return;
+  popover.hidden=true;
+  document.getElementById('search-results').classList.remove('open');
+  document.getElementById('search-toggle')?.classList.remove('active');
 }
 function toast(title,message) {
   const t=document.createElement('div');t.className='toast';t.innerHTML=`<strong>${title}</strong><p>${message}</p>`;
@@ -1018,14 +1100,117 @@ function exportInsights() {
   const csv = '\ufeff' + rows.map(row => row.map(value => `"${String(value).replaceAll('"','""')}"`).join(';')).join('\r\n');
   const link=document.createElement('a');
   link.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
-  link.download='exact-pulse-customer-intelligence.csv';
+  link.download='pmpulse-customer-intelligence.csv';
   link.click();
   setTimeout(()=>URL.revokeObjectURL(link.href),1000);
   toast('Overzicht geëxporteerd','De CSV met twintig klantproblemen is gedownload.');
 }
-function closeSidebar(){document.getElementById('sidebar').classList.remove('open');}
+function closeSidebar(){document.getElementById('sidebar')?.classList.remove('open');}
+const megaMenuData={
+  entrepreneurs:[
+    ['Finance & CRM',[['Finance','#product/finance'],['CRM','#product/crm']]],
+    ['People & delivery',[['HR','#product/hr'],['Payroll','#product/payroll'],['Projects','#product/projects']]],
+    ['Operations & Commerce',[['Expenses','#product/expenses'],['Manufacturing','#product/manufacturing'],['Commerce','#product/commerce']]]
+  ],
+  accountants:[
+    ['Practice & clients',[['Practice Management','#product/accounting-practice'],['Client Management','#product/client-management']]],
+    ['Control & reporting',[['Reporting','#product/reporting'],['Compliance','#product/compliance']]],
+    ['Advisory',[['Advisory','#product/advisory']]]
+  ],
+  intelligence:[
+    ['Signal analysis',[['Databronnen','#sources'],['Customer Signals','#signals'],['Trends','#trends']]],
+    ['Decision support',[['Roadmap Advisor','#roadmap'],['AI Insights','#insights']]],
+    ['Knowledge',[['Knowledge Hub','#knowledge']]]
+  ]
+};
+const megaMenuLabels={
+  entrepreneurs:['Entrepreneurs','Onze Entrepreneur-domeinen'],
+  accountants:['Accountants','Onze Accountant-domeinen'],
+  intelligence:['Intelligence','Signalen, inzichten en roadmapbesluitvorming']
+};
+function closeMegaMenu(){
+  const menu=document.getElementById('exact-mega-menu');
+  if(menu)menu.hidden=true;
+  document.querySelectorAll('.exact-menu-trigger').forEach(button=>button.classList.remove('active'));
+}
+function toggleMegaMenu(kind,trigger){
+  closeAppContextMenu();
+  const menu=document.getElementById('exact-mega-menu');
+  const reopening=!menu.hidden&&menu.dataset.kind===kind;
+  closeMegaMenu();
+  if(reopening)return;
+  menu.dataset.kind=kind;
+  const [menuTitle,menuSubtitle]=megaMenuLabels[kind];
+  menu.innerHTML=`<div class="mega-menu-heading"><span>${menuTitle}</span><small>${menuSubtitle}</small><button class="icon-button" id="mega-menu-close" aria-label="Sluit menu">${svg('x')}</button></div><div class="mega-menu-columns" style="grid-template-columns:repeat(${megaMenuData[kind].length},minmax(180px,1fr))">${megaMenuData[kind].map(([title,items])=>`<section><h3>${title}</h3>${items.map(([label,href],i)=>href==='journey'?`<button class="mega-journey-link ${i===0?'mega-main-link':''}" type="button" data-mega-journey>${label}${svg('arrow')}</button>`:`<a href="${href}" class="${i===0?'mega-main-link':''}">${label}${i===0?svg('arrow'):''}</a>`).join('')}</section>`).join('')}</div>`;
+  menu.hidden=false;
+  trigger.classList.add('active');
+  document.getElementById('mega-menu-close').addEventListener('click',closeMegaMenu);
+}
+function closeProfileMenu(){
+  const menu=document.getElementById('profile-menu');
+  if(menu)menu.hidden=true;
+  document.getElementById('profile-button')?.classList.remove('active');
+  document.getElementById('profile-button')?.setAttribute('aria-expanded','false');
+}
+function closeAppContextMenu(){
+  const menu=document.getElementById('app-context-menu');
+  if(menu)menu.hidden=true;
+  document.getElementById('exact-context')?.classList.remove('active');
+  document.getElementById('exact-context')?.setAttribute('aria-expanded','false');
+}
+function toggleAppContextMenu(){
+  const menu=document.getElementById('app-context-menu');
+  const reopening=!menu.hidden;
+  closeMegaMenu();
+  closeProfileMenu();
+  closeAppContextMenu();
+  closeSidebar();
+  if(reopening)return;
+  menu.hidden=false;
+  document.getElementById('exact-context').classList.add('active');
+  document.getElementById('exact-context').setAttribute('aria-expanded','true');
+}
+function toggleProfileMenu(){
+  closeMegaMenu();
+  closeAppContextMenu();
+  closeSidebar();
+  const menu=document.getElementById('profile-menu');
+  menu.hidden=!menu.hidden;
+  document.getElementById('profile-button').classList.toggle('active',!menu.hidden);
+  document.getElementById('profile-button').setAttribute('aria-expanded',String(!menu.hidden));
+}
+function openProfileModal(settings=false){
+  modalShell(settings?'Accountinstellingen':'Mijn profiel',settings?'Voorkeuren voor de PMpulse-werkruimte':'Persoonlijke gegevens en werkruimte',[],`
+    <div class="profile-dialog">
+      <section class="profile-dialog-identity"><div class="avatar profile-dialog-avatar">ED</div><div><h3>Edwin de Vries</h3><p>Chief Product Officer</p><span class="tiny-pill">PMpulse workspace</span></div></section>
+      <div class="generated-columns">
+        <section><h3>Gebruikersgegevens</h3><ul><li>Naam: Edwin de Vries</li><li>Rol: Chief Product Officer</li><li>Organisatie: PMpulse</li><li>Werkruimte: CPO Customer Intelligence</li></ul></section>
+        <section><h3>Voorkeuren</h3><ul><li>Taal: ${currentLanguage==='nl'?'Nederlands':'English'}</li><li>Thema: ${currentTheme==='light'?'Licht':'Donker'}</li><li>Agent: Gedockt</li><li>Meldingen: Aan</li></ul></section>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:18px"><button class="btn" data-action="close-modal">Sluiten</button><button class="btn btn-primary" id="save-profile-preferences">${svg('check')} Voorkeuren opslaan</button></div>
+    </div>`);
+  document.getElementById('save-profile-preferences').addEventListener('click',()=>{closeModal();toast('Voorkeuren opgeslagen','Uw taal, thema en agentinstelling zijn behouden.');});
+}
+function openLogoutModal(){
+  modalShell('Uitloggen','Bevestig het beëindigen van deze demo sessie',[],`<div class="generated-page"><h2 style="margin-top:0">Demo sessie beëindigen?</h2><p>PMpulse gebruikt een fictieve omgeving zonder echte login. Er gaan geen klantdata verloren; uw taal- en themavoorkeur worden lokaal bewaard.</p><div style="display:flex;justify-content:flex-end;gap:8px;margin-top:20px"><button class="btn" data-action="close-modal">Annuleren</button><button class="btn btn-primary" id="confirm-logout">Uitloggen</button></div></div>`);
+  document.getElementById('confirm-logout').addEventListener('click',()=>{closeModal();toast('Demosessie beëindigd','PMpulse blijft beschikbaar in deze lokale omgeving.');});
+}
 
 document.addEventListener('click', e=>{
+  const profileAction=e.target.closest('[data-profile-action]');
+  if(profileAction){
+    e.preventDefault();
+    closeProfileMenu();
+    if(profileAction.dataset.profileAction==='profile')openProfileModal(false);
+    if(profileAction.dataset.profileAction==='settings')openProfileModal(true);
+    if(profileAction.dataset.profileAction==='logout')openLogoutModal();
+    return;
+  }
+  if(!e.target.closest('#profile-menu')&&!e.target.closest('#profile-button'))closeProfileMenu();
+  if(!e.target.closest('#app-context-menu')&&!e.target.closest('#exact-context'))closeAppContextMenu();
+  if(e.target.closest('.exact-mega-menu a'))closeMegaMenu();
+  if(!e.target.closest('.exact-mega-menu')&&!e.target.closest('.exact-menu-trigger'))closeMegaMenu();
+  if(e.target.closest('.nav-link'))closeSidebar();
   const problemClick=e.target.closest('[data-open-problem]');
   if(problemClick&&!e.target.closest('button')&& !e.target.closest('a')) openProblemModal(problemById(problemClick.dataset.openProblem));
   const explain=e.target.closest('[data-action="explain"]');
@@ -1049,6 +1234,7 @@ document.addEventListener('click', e=>{
   if(search){
     const {searchType,searchId}=search.dataset;
     document.getElementById('search-results').classList.remove('open');
+    closeSearchPopover();
     document.getElementById('global-search').value='';
     if(searchType==='problem')openProblemModal(problemById(searchId));
     if(searchType==='product')location.hash=`product/${searchId.toLowerCase().replace(/\s+/g,'-')}`;
@@ -1059,25 +1245,36 @@ document.addEventListener('click', e=>{
   const copy=e.target.closest('[data-copy-question]');
   if(copy){const p=copy.closest('.question-item').querySelector('p').childNodes[0].textContent; navigator.clipboard?.writeText(p);toast('Vraag gekopieerd','De AI-vraag staat op het klembord.');}
   if(!e.target.closest('.global-search'))document.getElementById('search-results').classList.remove('open');
+  if(!e.target.closest('.search-popover')&&!e.target.closest('#search-toggle'))closeSearchPopover();
 });
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){closeModal();closeChat();closeSidebar();}
-  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();document.getElementById('global-search').focus();}
+  if(e.key==='Escape'){closeModal();closeChat();closeSidebar();closeMegaMenu();closeProfileMenu();closeAppContextMenu();closeSearchPopover();}
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openSearchPopover();}
   if(e.key==='Enter'&&e.target.matches('[data-open-problem]'))openProblemModal(problemById(e.target.dataset.openProblem));
 });
 document.getElementById('modal-backdrop').addEventListener('click',e=>{if(e.target.id==='modal-backdrop')closeModal();});
-document.getElementById('menu-toggle').addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));
-document.getElementById('chat-launcher').addEventListener('click',openChat);
+document.getElementById('exact-context').addEventListener('click',e=>{e.stopPropagation();toggleAppContextMenu();});
+document.querySelector('[data-context-action="about"]').addEventListener('click',()=>{closeAppContextMenu();modalShell('Over PMpulse','CPO Customer Intelligence in een fictieve enterprise-omgeving',[],`<div class="generated-page"><span class="eyebrow">Demoplatform</span><h1>PMpulse</h1><p>PMpulse combineert fictieve klantvragen, supportcases, ideeën en gebruiksdata voor Entrepreneurs en Accountants. De portal is volledig interactief; de databronnen zijn mockadapters die later door echte read-only connectoren kunnen worden vervangen.</p><div class="generated-columns"><section><h3>Productgebieden</h3><p>13 domeinen verspreid over Entrepreneurs en Accountants.</p></section><section><h3>AI & evidence</h3><p>Iedere aanbeveling kan worden teruggevoerd naar bronnen, voorbeelden en confidence.</p></section></div></div>`);});
+document.getElementById('open-entrepreneurs').classList.add('exact-menu-trigger');
+document.getElementById('open-accountants').classList.add('exact-menu-trigger');
+document.getElementById('open-intelligence').classList.add('exact-menu-trigger');
+document.getElementById('open-entrepreneurs').addEventListener('click',e=>{e.stopPropagation();toggleMegaMenu('entrepreneurs',e.currentTarget);});
+document.getElementById('open-accountants').addEventListener('click',e=>{e.stopPropagation();toggleMegaMenu('accountants',e.currentTarget);});
+document.getElementById('open-intelligence').addEventListener('click',e=>{e.stopPropagation();toggleMegaMenu('intelligence',e.currentTarget);});
+document.getElementById('agent-toggle').addEventListener('click',()=>document.getElementById('chat-panel').classList.contains('open')?closeChat():openChat());
 document.getElementById('chat-close').addEventListener('click',closeChat);
 document.getElementById('chat-form').addEventListener('submit',e=>{e.preventDefault();sendChat();});
 document.getElementById('global-search').addEventListener('input',e=>searchGlobal(e.target.value));
+document.getElementById('search-toggle').addEventListener('click',e=>{e.stopPropagation();document.getElementById('search-popover').hidden?openSearchPopover():closeSearchPopover();});
+document.getElementById('search-close').addEventListener('click',closeSearchPopover);
 document.getElementById('notifications').addEventListener('click',()=>toast('3 nieuwe inzichten','Expense onboarding en declaratiegoedkeuring vragen om aandacht.'));
-document.getElementById('profile-button').addEventListener('click',()=>toast('Edwin de Vries','Chief Product Officer · Customer Intelligence workspace'));
-document.getElementById('user-menu').addEventListener('click',()=>toast('Werkruimte','Exact Pulse · Fictieve interne productieomgeving'));
-document.getElementById('language-toggle').addEventListener('click',()=>{currentLanguage=currentLanguage==='nl'?'en':'nl';applyLanguage();applyTheme();route();toast(currentLanguage==='en'?'Language changed':'Taal gewijzigd',currentLanguage==='en'?'The portal is now displayed in English.':'De portal wordt nu in het Nederlands weergegeven.');});
-document.getElementById('journey-launcher').addEventListener('click',()=>startJourney());
-document.getElementById('theme-toggle').addEventListener('click',()=>{currentTheme=currentTheme==='light'?'dark':'light';applyTheme();toast(currentTheme==='dark'?(currentLanguage==='en'?'Dark mode enabled':'Donkere modus ingeschakeld'):(currentLanguage==='en'?'Light mode enabled':'Lichte modus ingeschakeld'),currentLanguage==='en'?'Your preference is saved for this browser.':'Uw voorkeur is opgeslagen voor deze browser.');});
+document.getElementById('profile-button').addEventListener('click',e=>{e.stopPropagation();toggleProfileMenu();});
+document.getElementById('profile-theme-toggle').addEventListener('click',e=>{e.stopPropagation();currentTheme=currentTheme==='light'?'dark':'light';applyTheme();});
+document.getElementById('profile-language-toggle').addEventListener('click',e=>{e.stopPropagation();currentLanguage=currentLanguage==='nl'?'en':'nl';applyLanguage();applyTheme();route();toast(currentLanguage==='en'?'Language changed':'Taal gewijzigd',currentLanguage==='en'?'The portal is now displayed in English.':'De portal wordt nu in het Nederlands weergegeven.');});
+document.getElementById('start-mark-journey').addEventListener('click',()=>{closeAppContextMenu();startJourney();});
 window.addEventListener('hashchange',route);
 
 setupNavigation();
+history.replaceState(null,'','#dashboard');
 route();
+setTimeout(showWelcomeModal,180);

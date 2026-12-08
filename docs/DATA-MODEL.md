@@ -119,7 +119,8 @@ Aanbevolen eisen:
 
 De volgende lokale voorkeuren worden opgeslagen:
 
-- `exact-pulse-language`
-- `exact-pulse-theme`
+- `pmpulse-language`
+- `pmpulse-theme`
+- `pmpulse-preferences` cookie
 
-Geen klantdata of AI-resultaten worden in `localStorage` opgeslagen.
+De cookie bevat uitsluitend `{ language, theme }` en is 365 dagen geldig. Bij een HTTP-start heeft deze cookie voorrang; op `file://` wordt de lokale fallback gebruikt. Geen klantdata of AI-resultaten worden in cookie of `localStorage` opgeslagen.

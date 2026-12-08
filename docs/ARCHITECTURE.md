@@ -2,7 +2,7 @@
 
 ## Overzicht
 
-Exact Pulse is een dependency-vrije Single Page Application (SPA). De interface, datagenerator, mock-API, router, AI-simulaties en tour worden allemaal uitgevoerd in de browser.
+PMpulse is een dependency-vrije Single Page Application (SPA). De interface, datagenerator, mock-API, router, AI-simulaties en tour worden allemaal uitgevoerd in de browser.
 
 ```text
 index.html
@@ -21,6 +21,17 @@ index.html
          |-- light/dark-thema
          `-- Manufacturing journey
 ```
+
+## Startup en voorkeuren
+
+Bij iedere appstart wordt Dashboard als actieve route ingesteld. Nadat de pagina volledig is gerenderd toont PMpulse een welcome-modal boven de licht geblurde interface.
+
+Basisvoorkeuren worden centraal beheerd door `persistBasePreferences`:
+
+- Taal
+- Light/dark-thema
+- Cookie `pmpulse-preferences` met een levensduur van 365 dagen
+- `pmpulse-language` en `pmpulse-theme` als lokale fallback voor `file://`-preview
 
 ## Technische keuzes
 

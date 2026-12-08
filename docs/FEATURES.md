@@ -138,17 +138,27 @@ De chat is op iedere pagina beschikbaar en reageert in de gekozen taal. Voorbeel
 
 ## NL/EN
 
-- Taalkeuze in de topbar
+- Taalkeuze in het `ED`-profielmenu
 - Interface- en dashboardteksten worden vertaald
 - Contextuele AI-antwoorden in de gekozen taal
-- Keuze wordt opgeslagen in `localStorage`
+- Keuze wordt opgeslagen in de `pmpulse-preferences`-cookie met lokale fallback
 
 ## Light en dark mode
 
 - Licht is de standaard
-- Themawissel in de topbar
+- Themawissel in het `ED`-profielmenu
 - Dashboard, tabellen, popups, chat, pipeline en journeylagen ondersteunen beide modi
-- Keuze wordt opgeslagen in `localStorage`
+- Keuze wordt hersteld via cookie bij iedere nieuwe appstart
+
+## Start- en shellgedrag
+
+- PMpulse opent altijd op Dashboard
+- Een welcome-modal verschijnt over een geladen en licht geblurde app
+- De hoofdthema's zitten in topbarmenudropdowns
+- Entrepreneurs en Accountants tonen alleen de eigen PMpulse-domeinen
+- Intelligence bevat bronnen, signalen, trends, roadmap, inzichten en knowledge
+- De globale zoekbalk opent pas via het vergrootglaspictogram of `Ctrl/Cmd + K`
+- Pulse Agent is gedockt en opent via het vraagtekenpictogram
 
 ## Databronnen
 

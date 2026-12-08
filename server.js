@@ -40,5 +40,5 @@ http.createServer((request, response) => {
     fs.createReadStream(filePath).pipe(response);
   });
 }).listen(port, '127.0.0.1', () => {
-  console.log(`Exact Pulse draait op http://localhost:${port}`);
+  console.log(`PMpulse draait op http://localhost:${port}`);
 });
