@@ -83,7 +83,7 @@ De Manufacturing-pagina bevat een uitgewerkt 08:00-08:30-scenario voor Mark de J
 5. Product Opportunity Report
 6. ROI-beslissing
 
-Start de rondleiding via **Start journey** in de topbar of via **Bekijk Mark's journey** op de Manufacturing-pagina.
+Open in de topbar het applicatiemenu via **PMpulse** en kies **Walkthrough Mark de Jong**.
 
 ## Data en privacy
 
