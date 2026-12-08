@@ -105,3 +105,7 @@ Demorendement:
 ## Differentiator
 
 De journey eindigt niet bij een AI-advies. Iedere aanbeveling heeft een Show Evidence-knop die naar onderliggende ideeën, supportcases, AI-vragen, usage-data en klantmails leidt. Daarmee is de route van signaal naar besluit expliciet reproduceerbaar.
+
+## Walkthrough-presentatie
+
+De uitleg tijdens de journey gebruikt een gele post-it-stijl met vouwhoek en een aanwijspunt richting de actieve highlight. De ballon kiest automatisch een positie links, rechts, boven of onder de gemarkeerde sectie. Bij brede kaarten schakelt de tour over naar een compacte notitie, zodat de uitleg de inhoud niet bedekt. Bij iedere stap wordt de ballon na plaatsing en viewportwijziging opnieuw gecontroleerd.

@@ -968,6 +968,7 @@ async function sendChat(value) {
 }
 
 let journeyIndex=0;
+let activeJourneyTarget=null;
 const journeySteps=[
   {
     time:'08:00', title:'Open Dashboard', target:()=>document.querySelector('.ai-summary'), hash:'#dashboard',
@@ -980,12 +981,12 @@ const journeySteps=[
     en:'Work order planning rises 37%. The trend stands out because ideas, support, AI questions and a decline in successful planning sessions all point in the same direction.'
   },
   {
-    time:'08:10', title:'Klantvoorbeelden', target:()=>document.getElementById('modal'), hash:'#product/manufacturing', evidence:true,
+    time:'08:10', title:'Klantvoorbeelden', target:()=>document.querySelector('#modal .explanation-grid .card')||document.getElementById('modal'), hash:'#product/manufacturing', evidence:true,
     text:'Show Evidence koppelt 127 ideeën, 48 supportcases, 382 AI-vragen, 16.000 gebruikssessies en echte klantmails rechtstreeks aan de conclusie.',
     en:'Show Evidence connects 127 ideas, 48 support cases, 382 AI questions, 16,000 usage sessions and customer emails directly to the conclusion.'
   },
   {
-    time:'08:15', title:'AI Analyse', target:()=>document.querySelectorAll('#app .section-grid')[1], hash:'#product/manufacturing',
+    time:'08:15', title:'AI Analyse', target:()=>document.querySelectorAll('#app .section-grid')[1]?.querySelector('.card'), hash:'#product/manufacturing',
     text:'Pulse AI concludeert: het probleem zit niet zozeer in werkorders, maar in capaciteit en herplanning. 73% van alle Manufacturing-signalen verwijst naar planningsoptimalisatie.',
     en:'Pulse AI concludes that the issue is capacity and replanning rather than work orders themselves. 73% of Manufacturing signals refer to planning optimization.'
   },
@@ -995,13 +996,14 @@ const journeySteps=[
     en:'Recommendation: Manufacturing Planning Assistant. High impact and 89% confidence, supported by ideas, AI questions, support cases and 16,000 production sessions.'
   },
   {
-    time:'08:30', title:'Product Opportunity Report', target:()=>document.getElementById('modal'), hash:'#product/manufacturing', report:true,
+    time:'08:30', title:'Product Opportunity Report', target:()=>document.querySelector('#modal .generated-columns section')||document.getElementById('modal'), hash:'#product/manufacturing', report:true,
     text:'Mark genereert een concept report voor CPO, MT en development: probleem, bewijs, trends, klantsegmenten, roadmap, impact en een ROI-indicatie van €1,8M.',
     en:'Mark generates a concept report for the CPO, leadership and development: problem, evidence, trends, customer segments, roadmap, impact and €1.8M annual value.'
   }
 ];
 async function startJourney(index=0) {
   journeyIndex=Math.max(0,Math.min(index,journeySteps.length-1));
+  document.body.classList.add('journey-active');
   document.getElementById('journey-layer').hidden=false;
   document.getElementById('journey-balloon').hidden=false;
   closeChat();
@@ -1026,7 +1028,11 @@ async function showJourneyStep(index) {
   const target=step.target();
   if(!target)return finishJourney();
   target.classList.add('journey-highlight');
-  target.scrollIntoView({behavior:'auto',block:'center'});
+  const previousScrollBehavior=document.documentElement.style.scrollBehavior;
+  document.documentElement.style.scrollBehavior='auto';
+  target.scrollIntoView({block:'center',behavior:'auto'});
+  document.documentElement.style.scrollBehavior=previousScrollBehavior;
+  activeJourneyTarget=target;
   const balloon=document.getElementById('journey-balloon');
   const en=currentLanguage==='en';
   balloon.innerHTML=`
@@ -1043,21 +1049,50 @@ async function showJourneyStep(index) {
 }
 function positionJourneyBalloon(target) {
   const balloon=document.getElementById('journey-balloon');
-  const rect=target.getBoundingClientRect();
-  const width=Math.min(390,innerWidth-24);
-  let left=rect.right+18;
-  if(left+width>innerWidth-12)left=Math.max(12,rect.left);
-  const top=Math.min(Math.max(84,rect.top),innerHeight-balloon.offsetHeight-20);
+  balloon.classList.remove('journey-compact');
+  const width=Math.min(370,innerWidth-24);
+  let height=balloon.offsetHeight;
+  const margin=16;
+  const clamp=(value,min,max)=>Math.max(min,Math.min(value,max));
+  const fits=candidate=>candidate.left>=12&&candidate.left+width<=innerWidth-12&&candidate.top>=58&&candidate.top+height<=innerHeight-12;
+  const candidatesFor=rect=>[
+    {name:'right',left:rect.right+margin,top:rect.top+(rect.height-height)/2},
+    {name:'left',left:rect.left-width-margin,top:rect.top+(rect.height-height)/2},
+    {name:'bottom',left:rect.left+(rect.width-width)/2,top:rect.bottom+margin},
+    {name:'top',left:rect.left+(rect.width-width)/2,top:rect.top-height-margin}
+  ];
+  let rect=target.getBoundingClientRect();
+  let candidates=candidatesFor(rect);
+  let selected=candidates.find(fits);
+  if(!selected&&rect.width>innerWidth*.58&&!target.closest('.modal')){
+    balloon.classList.add('journey-compact');
+    height=balloon.offsetHeight;
+    candidates=candidatesFor(rect);
+    selected=candidates.find(fits);
+  }
+  if(!selected){
+    const horizontalSpaceRight=innerWidth-rect.right;
+    const horizontalSpaceLeft=rect.left;
+    selected=horizontalSpaceRight>=horizontalSpaceLeft
+      ? {left:innerWidth-width-12,top:clamp(rect.top,58,innerHeight-height-12)}
+      : {left:12,top:clamp(rect.top,58,innerHeight-height-12)};
+  }
+  const left=selected.left;
+  const top=selected.top;
   balloon.style.width=`${width}px`;
   balloon.style.left=`${left}px`;
   balloon.style.top=`${top}px`;
+  balloon.dataset.placement=selected.name||'fallback';
 }
 function finishJourney() {
+  activeJourneyTarget=null;
+  document.body.classList.remove('journey-active');
   document.getElementById('journey-layer').hidden=true;
   document.getElementById('journey-balloon').hidden=true;
   document.querySelectorAll('.journey-highlight').forEach(el=>el.classList.remove('journey-highlight'));
   closeModal();
 }
+window.addEventListener('resize',()=>{if(activeJourneyTarget&&document.getElementById('journey-balloon').hidden===false)positionJourneyBalloon(activeJourneyTarget);});
 
 function searchGlobal(query) {
   const el=document.getElementById('search-results');
