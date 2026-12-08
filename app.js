@@ -64,22 +64,46 @@ function readBasePreferences(){
 const storedPreferences=readBasePreferences();
 let currentLanguage = storedPreferences.language || localStorage.getItem('pmpulse-language') || 'nl';
 let currentTheme = storedPreferences.theme || localStorage.getItem('pmpulse-theme') || 'light';
+let currentAgentLevel = String(storedPreferences.agentLevel || localStorage.getItem('pmpulse-agent-level') || '3');
+let currentAgentRole = storedPreferences.agentRole || localStorage.getItem('pmpulse-agent-role') || 'cpo';
+const agentRoleProfiles={
+  cpo:{label:'CPO',domain:null,lens:'portfolio-impact, strategie, kosten-baten en klantwaarde'},
+  accountant:{label:'Accountant',domain:'Accounting Practice',lens:'compliance, rapportage, multi-client beheer en auditbaarheid'},
+  payroll:{label:'Salarisspecialist',domain:'Payroll',lens:'salarisverwerking, controles, deadlines en foutpreventie'},
+  hr:{label:'HR-directeur',domain:'HR',lens:'medewerkerservaring, adoptie, verlof, performance en compliance'},
+  finance:{label:'Finance manager',domain:'Finance',lens:'cashflow, facturatie, boekhouding en financiële beheersing'},
+  crm:{label:'Sales-/CRM-directeur',domain:'CRM',lens:'pipeline, klantrelaties, offertes en salesadoptie'},
+  projects:{label:'Projectcontroller',domain:'Projects',lens:'projectmarge, uren, planning en budgetbeheersing'},
+  expenses:{label:'Expense administrator',domain:'Expenses',lens:'declaraties, goedkeuringen, uitzonderingen en doorlooptijd'},
+  manufacturing:{label:'Manufacturing planner',domain:'Manufacturing',lens:'capaciteit, werkorders, voorraad, BOM en productieplanning'},
+  commerce:{label:'E-commerce manager',domain:'Commerce',lens:'orders, conversie, voorraadkoppeling en e-commercekoppelingen'}
+};
+const agentLevelLabels={
+  1:{nl:'Kort',en:'Brief'},
+  2:{nl:'Praktisch',en:'Practical'},
+  3:{nl:'Analytisch',en:'Analytical'},
+  4:{nl:'Strategisch',en:'Strategic'},
+  5:{nl:'Executive',en:'Executive'}
+};
 function persistBasePreferences(){
-  const preferences=encodeURIComponent(JSON.stringify({language:currentLanguage,theme:currentTheme}));
+  const preferences=encodeURIComponent(JSON.stringify({language:currentLanguage,theme:currentTheme,agentLevel:currentAgentLevel,agentRole:currentAgentRole}));
   document.cookie=`pmpulse-preferences=${preferences}; Max-Age=31536000; Path=/; SameSite=Lax`;
   localStorage.setItem('pmpulse-language',currentLanguage);
   localStorage.setItem('pmpulse-theme',currentTheme);
+  localStorage.setItem('pmpulse-agent-level',currentAgentLevel);
+  localStorage.setItem('pmpulse-agent-role',currentAgentRole);
 }
 const originalText = new WeakMap();
 const translations = {
   'Workspace':'Workspace','Entrepreneurs':'Entrepreneurs','Accountants':'Accountants','Intelligence':'Intelligence',
   'Databronnen':'Data Sources','Data Sources':'Data Sources','Customer Signals':'Customer Signals','Roadmap Advisor':'Roadmap Advisor',
   'Trends':'Trends','AI Insights':'AI Insights','Knowledge Hub':'Knowledge Hub','Dashboard':'Dashboard',
-  'Goedemorgen Edwin':'Good morning Edwin','Dit is wat uw klanten deze week belangrijk vinden.':'Here is what matters to your customers this week.',
+  'Goedemorgen Thom':'Good morning Thom','Dit is wat uw klanten deze week belangrijk vinden.':'Here is what matters to your customers this week.',
   'AI Weekoverzicht':'AI weekly summary','Deze week zijn 14 belangrijke signalen gevonden.':'14 important signals were found this week.',
   'Pulse AI analyseerde 17.452 signalen uit zeven bronnen. De drie belangrijkste verschuivingen vragen om aandacht van productteams.':'Pulse AI analyzed 17,452 signals across seven sources. The three most important shifts need attention from product teams.',
   'Bekijk aanbevelingen':'View recommendations','Hoe is dit berekend?':'How is this calculated?','Vraag Pulse AI':'Ask Pulse AI',
   'Mijn profiel':'My profile','Donkere modus':'Dark mode','Accountinstellingen':'Account settings','Uitloggen':'Log out','Taal':'Language',
+  'Antwoordniveau':'Answer level','Reageer als':'Respond as',
   'Show Evidence':'Show Evidence',
   'Generate Opportunity Report':'Generate Opportunity Report','Product Opportunity Report':'Product Opportunity Report',
   'Werkorderplanning en capaciteit':'Work order planning and capacity','Stuklijsten inrichten':'BOM setup',
@@ -168,6 +192,22 @@ function applyLanguage() {
   localizeInterface(document);
   const search=document.getElementById('global-search');
   if(search) search.placeholder=currentLanguage==='en'?'Search signals, trends, products...':'Zoek signalen, trends, producten...';
+  syncAgentControls();
+}
+function syncAgentControls(){
+  const level=document.getElementById('agent-level');
+  const role=document.getElementById('agent-role');
+  if(level)level.value=currentAgentLevel;
+  if(role)role.value=currentAgentRole;
+  const levelLabel=agentLevelLabels[currentAgentLevel]?.[currentLanguage]||agentLevelLabels[3][currentLanguage];
+  const roleLabel=agentRoleProfiles[currentAgentRole]?.label||'CPO';
+  const persona=document.getElementById('agent-persona-label');
+  if(persona)persona.textContent=`${levelLabel} · ${roleLabel}`;
+  level?.querySelectorAll('option').forEach(option=>{
+    option.textContent=currentLanguage==='en'
+      ? `${option.value} · ${agentLevelLabels[option.value].en}`
+      : `${option.value} · ${agentLevelLabels[option.value].nl}`;
+  });
 }
 function localizeInterface(root=document) {
   if(currentLanguage==='nl'){
@@ -421,6 +461,7 @@ function setupNavigation() {
   document.getElementById('menu-app-icon').innerHTML = svg('signal');
   applyTheme();
   applyLanguage();
+  syncAgentControls();
 }
 
 function pageHeader(title, subtitle, actions = '') {
@@ -509,7 +550,7 @@ function renderDashboard() {
   ];
   const dashboardProblems = problems.slice().sort((a, b) => b.score - a.score).slice(0, 5);
   document.getElementById('app').innerHTML = `
-    ${pageHeader('Goedemorgen Edwin', 'Dit is wat uw klanten deze week belangrijk vinden.', `<button class="btn" data-action="export">${svg('download')} Exporteer overzicht</button>`)}
+    ${pageHeader('Goedemorgen Thom', 'Dit is wat uw klanten deze week belangrijk vinden.', `<button class="btn" data-action="export">${svg('download')} Exporteer overzicht</button>`)}
     <section class="ai-summary">
       <div>
         <div class="summary-eyebrow"><span></span> AI Weekoverzicht</div>
@@ -888,7 +929,7 @@ function showWelcomeModal(){
     <div class="welcome-hero">
       <span class="welcome-logo">${svg('signal')}</span>
       <span class="welcome-kicker">${english?'PMpulse is ready':'PMpulse is klaar'}</span>
-      <h1>${english?'Good morning Edwin.':'Goedemorgen Edwin.'}</h1>
+      <h1>${english?'Good morning Thom.':'Goedemorgen Thom.'}</h1>
       <p>${english?'Your dashboard has been updated with the latest customer questions, trends, evidence and roadmap priorities. PMpulse found 14 important signals that deserve attention today.':'Uw dashboard is bijgewerkt met de nieuwste klantvragen, trends, evidence en roadmapprioriteiten. PMpulse heeft 14 belangrijke signalen gevonden die vandaag aandacht verdienen.'}</p>
       <div class="welcome-highlights">
         <div><strong>17.452</strong><span>${english?'customer signals':'klantsignalen'}</span></div>
@@ -913,7 +954,65 @@ const cannedAnswers = {
   expense: '<strong>Expense heeft health score 86.</strong> Er zijn 125.000 actieve gebruikers, 4.332 AI-vragen, 682 supportcases en 412 ideeën deze maand. De twee grootste frictiepunten zijn onboarding en declaratiegoedkeuring. Ik adviseer om de eerste 30-minuten setup te vereenvoudigen.',
   default: 'Op basis van de actuele 17.452 signalen zie ik dat onboarding, goedkeuringsflows en statusduidelijkheid de meeste frictie veroorzaken. Vraag gerust om een specifiek product, klantprobleem of onderwerp; ik vergelijk volume, trend, impact en confidence voor u.'
 };
+function detectAgentDomain(query){
+  const q=query.toLowerCase();
+  const exactMatch=products.find(product=>q.includes(product.toLowerCase())||product.toLowerCase().split(' ').every(word=>q.includes(word)));
+  if(exactMatch)return exactMatch;
+  const route=location.hash.split('/')[1];
+  if(route){
+    const routed=productName(route);
+    if(productMeta[routed])return routed;
+  }
+  return agentRoleProfiles[currentAgentRole]?.domain || 'Manufacturing';
+}
+function enhancedAgentAnswer(query){
+  const role=agentRoleProfiles[currentAgentRole]||agentRoleProfiles.cpo;
+  const domain=detectAgentDomain(query);
+  const meta=productMeta[domain]||productMeta.Manufacturing;
+  const candidates=domain?getDomainProblems(domain):problems;
+  const top=candidates.slice().sort((a,b)=>b.score-a.score)[0];
+  const second=candidates.slice().sort((a,b)=>b.trend-a.trend)[0];
+  const evidence=top?top.ideas+top.questions+top.support:0;
+  const confidence=top?.confidence||meta.score;
+  const domainName=domain=== 'Accounting Practice'?'Practice Management':domain;
+  const asksRoadmap=/roadmap|advies|aanbevel|item|priorit/i.test(query);
+  const asksAdoption=/adoptie|gebruik|actief/i.test(query);
+  const asksEvidence=/bewijs|evidence|waarom|betrouw|bron/i.test(query);
+  const action=asksRoadmap
+    ? (currentLanguage==='nl'?`Prioriteer “${domain==='Manufacturing'?'Manufacturing Planning Assistant':'Vereenvoudig '+(meta.areas?.[0]||domain)}” als eerstvolgende initiatief.`:`Prioritize “${domain==='Manufacturing'?'Manufacturing Planning Assistant':'Simplify '+(meta.areas?.[0]||domain)}” as the next initiative.`)
+    : asksAdoption
+      ? (currentLanguage==='nl'?`Verhoog adoptie door de frictie rond ${top?.title.toLowerCase()} eerst op te lossen en daarna de activatiecohort te meten.`:`Increase adoption by first solving friction around ${top?.title.toLowerCase()} and then measuring the activation cohort.`)
+      : (currentLanguage==='en'?`Focus now on ${top?.title} and validate the recommendation with the affected customer cohort.`:`Focus nu op ${top?.title} en valideer de aanbeveling met de geraakte klantcohort.`);
+  const nl=currentLanguage==='nl';
+  const metricLine=nl
+    ? `Health ${meta.score}/100 · ${fmt(meta.active)} actieve gebruikers · ${fmt(meta.questions)} AI-vragen · ${meta.support} supportcases · ${pct(meta.trend)} trend.`
+    : `Health ${meta.score}/100 · ${fmt(meta.active)} active users · ${fmt(meta.questions)} AI questions · ${meta.support} support cases · ${pct(meta.trend)} trend.`;
+  const evidenceLine=nl
+    ? `${top?.title} wordt gedragen door ${top?.ideas||0} ideeën, ${fmt(top?.questions||0)} AI-vragen en ${top?.support||0} supportcases (${confidence}% confidence).`
+    : `${top?.title} is supported by ${top?.ideas||0} ideas, ${fmt(top?.questions||0)} AI questions and ${top?.support||0} support cases (${confidence}% confidence).`;
+  const roleLine=nl
+    ? `Ik beantwoord dit vanuit het perspectief van <strong>${role.label}</strong>, met aandacht voor ${role.lens}.`
+    : `I answer this from the perspective of a <strong>${role.label}</strong>, focusing on ${role.lens}.`;
+  const level=Number(currentAgentLevel);
+  if(level===1)return nl
+    ? `<strong>${role.label} · ${domainName}</strong><br>${action}`
+    : `<strong>${role.label} · ${domainName}</strong><br>${action}`;
+  if(level===2)return nl
+    ? `<strong>${domainName}: direct advies</strong><br>${roleLine}<br><br>${action}<br><br><strong>Eerstvolgende stappen</strong><br>1. Valideer met ${top?.customers||40} geraakte klanten.<br>2. Richt één meetbare cohort in.<br>3. Deel de Show Evidence-link met product en development.`
+    : `<strong>${domainName}: direct advice</strong><br>${roleLine}<br><br>${action}<br><br><strong>Next steps</strong><br>1. Validate with ${top?.customers||40} affected customers.<br>2. Create one measurable cohort.<br>3. Share the Show Evidence link with product and development.`;
+  if(level===3)return nl
+    ? `<strong>${domainName}: analyse</strong><br>${roleLine}<br><br>${metricLine}<br>${evidenceLine}<br><br><strong>Conclusie</strong><br>${action}<br><br><strong>Sterkste indicator</strong><br>${second?.title||top?.title} groeit met ${pct(second?.trend||top?.trend||0)} en bevestigt de richting.`
+    : `<strong>${domainName}: analysis</strong><br>${roleLine}<br><br>${metricLine}<br>${evidenceLine}<br><br><strong>Conclusion</strong><br>${action}<br><br><strong>Strongest indicator</strong><br>${second?.title||top?.title} grows ${pct(second?.trend||top?.trend||0)} and confirms the direction.`;
+  if(level===4)return nl
+    ? `<strong>${domainName}: strategische duiding</strong><br>${roleLine}<br><br><strong>Signaal</strong><br>${evidenceLine} ${metricLine}<br><br><strong>Kans</strong><br>${action}<br><br><strong>Roadmaprichting</strong><br>• Verwijder de grootste frictie in de eerste workflow.<br>• Valideer met een designpartnercohort van 12 klanten.<br>• Meet activatie, supportdruk en time-to-value binnen 30 dagen.<br><br><strong>Risico</strong><br>Niet sneller bouwen, maar eerst bronoverlap en persona-overlap bevestigen.`
+    : `<strong>${domainName}: strategic interpretation</strong><br>${roleLine}<br><br><strong>Signal</strong><br>${evidenceLine} ${metricLine}<br><br><strong>Opportunity</strong><br>${action}<br><br><strong>Roadmap direction</strong><br>• Remove the largest friction in the first workflow.<br>• Validate with a 12-customer design partner cohort.<br>• Measure activation, support load and time-to-value within 30 days.<br><br><strong>Risk</strong><br>Do not build faster; first confirm source and persona overlap.`;
+  return nl
+    ? `<strong>Executive besluitvoorstel · ${domainName}</strong><br>${roleLine}<br><br><strong>Besluit</strong><br>${action}<br><br><strong>Bewijs</strong><br>${fmt(evidence)} onderliggende signalen · ${top?.customers||0} betrokken klanten · ${confidence}% confidence.<br><br><strong>Verwachte waarde</strong><br>Hogere activatie, minder supportdruk en een eenvoudiger investeringsverhaal voor CPO, MT en development.<br><br><strong>Vraag aan het MT</strong><br>Keur een discovery-sprint goed met ${meta.areas?.[0]||domain}, laat development de technische randvoorwaarden toetsen en rapporteer binnen vier weken met Show Evidence.`
+    : `<strong>Executive decision proposal · ${domainName}</strong><br>${roleLine}<br><br><strong>Decision</strong><br>${action}<br><br><strong>Evidence</strong><br>${fmt(evidence)} underlying signals · ${top?.customers||0} affected customers · ${confidence}% confidence.<br><br><strong>Expected value</strong><br>Higher activation, lower support load and a clearer investment story for the CPO, leadership and development.<br><br><strong>Ask to leadership</strong><br>Approve a discovery sprint for ${meta.areas?.[0]||domain}, validate technical constraints with development and report within four weeks using Show Evidence.`;
+}
 function answerChat(text) {
+  const roleAwareAnswer=enhancedAgentAnswer(text);
+  if(roleAwareAnswer)return roleAwareAnswer;
   if(currentLanguage==='en'){
     const q=text.toLowerCase();
     if(q.includes('onboarding')) return '<strong>Improve onboarding first.</strong><br>Support requests rose 47%, AI questions 53%, while activation fell 12%. The core causes are unclear roles, approvals and the next action. A guided checklist could increase activation by an estimated 8.4%.';
@@ -942,7 +1041,21 @@ function openChat() {
   document.getElementById('chat-input').focus();
   if(!document.querySelector('.chat-message')) {
     document.getElementById('chat-messages').innerHTML=currentLanguage==='en' ? `<div class="chat-message ai agent-welcome"><span class="agent-welcome-glyph">✦</span><strong>Hello! I am Pulse Agent.</strong><p>I have 17,452 recent customer signals available. Ask me about trends, problems, evidence or roadmap priorities.</p></div>` : `<div class="chat-message ai agent-welcome"><span class="agent-welcome-glyph">✦</span><strong>Hallo! Ik ben Pulse Agent.</strong><p>Ik heb 17.452 recente klantsignalen beschikbaar. Vraag naar trends, klantproblemen, bewijs of roadmapprioriteiten.</p></div>`;
-    const suggestions=currentLanguage==='en'?['Largest customer problems?','Fastest-rising trends','Why improve onboarding?','Domains with highest adoption']:['Grootste klantproblemen?','Snelst stijgende trends','Waarom onboarding verbeteren?','Producten met hoogste adoptie'];
+    const roleSuggestions={
+      cpo:['Welke roadmapitems adviseer je?','Grootste klantproblemen?','Welke producten hebben hoogste impact?','Toon bewijs.'],
+      accountant:['Welke compliance-risico’s zijn het grootst?','Welke rapportagevragen stijgen?','Hoe wordt multi-client beheer gebruikt?','Toon bewijs.'],
+      payroll:['Wat blokkeert salarisverwerking?','Welke deadlines veroorzaken support?','Welke payroll-verbetering adviseer je?','Toon bewijs.'],
+      hr:['Welke HR-processen groeien het snelst?','Wat blokkeert HR-adoptie?','Welke performance-verbetering adviseer je?','Toon bewijs.'],
+      finance:['Welke cashflow- en factuurproblemen stijgen?','Waar ervaren klanten frictie?','Welke finance-roadmap adviseer je?','Toon bewijs.'],
+      crm:['Welke salestrends zie je?','Wat blokkeert offerte-adoptie?','Welke CRM-roadmap adviseer je?','Toon bewijs.'],
+      projects:['Welke project- en urenproblemen stijgen?','Waar gaat marge verloren?','Welke projects-roadmap adviseer je?','Toon bewijs.'],
+      expenses:['Waarom stijgen goedkeuringsvragen?','Wat blokkeert onboarding?','Welke expense-roadmap adviseer je?','Toon bewijs.'],
+      manufacturing:['Welke productieproblemen stijgen het snelst?','Waarom adviseren jullie een Planning Assistant?','Welke planners worden geraakt?','Toon bewijs.'],
+      commerce:['Welke orderproblemen stijgen?','Waar lekt commerce-adoptie?','Welke commerce-roadmap adviseer je?','Toon bewijs.']
+    };
+    const suggestions=currentLanguage==='en'
+      ? ['Which roadmap items should lead?','Largest domain problems?','Where is adoption strongest?','Show evidence.']
+      : (roleSuggestions[currentAgentRole]||roleSuggestions.cpo);
     document.getElementById('chat-suggestions').innerHTML=suggestions.map(q=>`<button>${q}</button>`).join('');
   }
   localizeInterface(document.getElementById('chat-panel'));
@@ -1265,10 +1378,10 @@ function toggleProfileMenu(){
 function openProfileModal(settings=false){
   modalShell(settings?'Accountinstellingen':'Mijn profiel',settings?'Voorkeuren voor de PMpulse-werkruimte':'Persoonlijke gegevens en werkruimte',[],`
     <div class="profile-dialog">
-      <section class="profile-dialog-identity"><div class="avatar profile-dialog-avatar">ED</div><div><h3>Edwin de Vries</h3><p>Chief Product Officer</p><span class="tiny-pill">PMpulse workspace</span></div></section>
+      <section class="profile-dialog-identity"><div class="avatar profile-dialog-avatar">TF</div><div><h3>Thom Fielder</h3><p>Chief Product Officer</p><span class="tiny-pill">PMpulse workspace</span></div></section>
       <div class="generated-columns">
-        <section><h3>Gebruikersgegevens</h3><ul><li>Naam: Edwin de Vries</li><li>Rol: Chief Product Officer</li><li>Organisatie: PMpulse</li><li>Werkruimte: CPO Customer Intelligence</li></ul></section>
-        <section><h3>Voorkeuren</h3><ul><li>Taal: ${currentLanguage==='nl'?'Nederlands':'English'}</li><li>Thema: ${currentTheme==='light'?'Licht':'Donker'}</li><li>Agent: Gedockt</li><li>Meldingen: Aan</li></ul></section>
+        <section><h3>Gebruikersgegevens</h3><ul><li>Naam: Thom Fielder</li><li>Rol: Chief Product Officer</li><li>Organisatie: PMpulse</li><li>Werkruimte: CPO Customer Intelligence</li></ul></section>
+        <section><h3>Voorkeuren</h3><ul><li>Taal: ${currentLanguage==='nl'?'Nederlands':'English'}</li><li>Thema: ${currentTheme==='light'?'Licht':'Donker'}</li><li>Agentniveau: ${agentLevelLabels[currentAgentLevel][currentLanguage]}</li><li>Reageert als: ${agentRoleProfiles[currentAgentRole].label}</li><li>Agent: Gedockt</li></ul></section>
       </div>
       <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:18px"><button class="btn" data-action="close-modal">Sluiten</button><button class="btn btn-primary" id="save-profile-preferences">${svg('check')} Voorkeuren opslaan</button></div>
     </div>`);
@@ -1347,6 +1460,8 @@ document.getElementById('open-intelligence').addEventListener('click',e=>{e.stop
 document.getElementById('agent-toggle').addEventListener('click',()=>document.getElementById('chat-panel').classList.contains('open')?closeChat():openChat());
 document.getElementById('chat-close').addEventListener('click',closeChat);
 document.getElementById('chat-form').addEventListener('submit',e=>{e.preventDefault();sendChat();});
+document.getElementById('agent-level').addEventListener('change',e=>{currentAgentLevel=e.target.value;persistBasePreferences();syncAgentControls();});
+document.getElementById('agent-role').addEventListener('change',e=>{currentAgentRole=e.target.value;persistBasePreferences();syncAgentControls();});
 document.getElementById('global-search').addEventListener('input',e=>searchGlobal(e.target.value));
 document.getElementById('search-toggle').addEventListener('click',e=>{e.stopPropagation();document.getElementById('search-popover').hidden?openSearchPopover():closeSearchPopover();});
 document.getElementById('search-close').addEventListener('click',closeSearchPopover);

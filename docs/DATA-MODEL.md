@@ -123,4 +123,4 @@ De volgende lokale voorkeuren worden opgeslagen:
 - `pmpulse-theme`
 - `pmpulse-preferences` cookie
 
-De cookie bevat uitsluitend `{ language, theme }` en is 365 dagen geldig. Bij een HTTP-start heeft deze cookie voorrang; op `file://` wordt de lokale fallback gebruikt. Geen klantdata of AI-resultaten worden in cookie of `localStorage` opgeslagen.
+De cookie bevat uitsluitend `{ language, theme, agentLevel, agentRole }` en is 365 dagen geldig. Bij een HTTP-start heeft deze cookie voorrang; op `file://` wordt de lokale fallback gebruikt. Geen klantdata of AI-resultaten worden in cookie of `localStorage` opgeslagen.

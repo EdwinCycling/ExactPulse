@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0057b8">
+  <link rel="icon" href="pmpulse-icon.svg" type="image/svg+xml">
   <title>PMpulse — Customer Intelligence</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,7 +35,7 @@
           <button class="icon-button" id="search-toggle" aria-label="Open zoeken" title="Zoeken"></button>
           <button class="icon-button agent-toggle" id="agent-toggle" aria-label="Open Pulse Agent" title="Open Pulse Agent"></button>
           <button class="icon-button notification-button" id="notifications" aria-label="Meldingen"></button>
-          <button class="avatar top-avatar" id="profile-button" aria-label="Profiel" aria-haspopup="menu" aria-expanded="false">ED</button>
+          <button class="avatar top-avatar" id="profile-button" aria-label="Profiel" aria-haspopup="menu" aria-expanded="false">TF</button>
         </div>
       </header>
       <div class="global-search search-popover" id="search-popover" hidden>
@@ -60,8 +61,8 @@
       </section>
       <section class="profile-menu" id="profile-menu" role="menu" aria-label="Profielmenu" hidden>
         <div class="profile-menu-head">
-          <div class="avatar profile-menu-avatar">ED</div>
-          <div><strong>Edwin de Vries</strong><a href="#profile" data-profile-action="profile">Chief Product Officer</a></div>
+          <div class="avatar profile-menu-avatar">TF</div>
+          <div><strong>Thom Fielder</strong><a href="#profile" data-profile-action="profile">Chief Product Officer</a></div>
         </div>
         <button class="profile-menu-row" data-profile-action="profile" role="menuitem">
           <span class="profile-action-icon" id="profile-icon"></span><strong>Mijn profiel</strong>
@@ -87,9 +88,30 @@
 
   <section class="chat-panel" id="chat-panel" aria-label="Pulse Agent chat">
     <header>
-      <div class="chat-title"><span class="ai-orb"></span><div><strong>Pulse Agent</strong><small>Uw customer intelligence adviseur</small></div></div>
+      <div class="chat-title"><span class="ai-orb"></span><div><strong>Pulse Agent</strong><small id="agent-persona-label">Analytisch · CPO</small></div></div>
       <button class="icon-button" id="chat-close" aria-label="Sluit chat">×</button>
     </header>
+    <div class="agent-controls" aria-label="Pulse Agent instellingen">
+      <label><span>Antwoordniveau</span><select id="agent-level">
+        <option value="1">1 · Kort</option>
+        <option value="2">2 · Praktisch</option>
+        <option value="3" selected>3 · Analytisch</option>
+        <option value="4">4 · Strategisch</option>
+        <option value="5">5 · Executive</option>
+      </select></label>
+      <label><span>Reageer als</span><select id="agent-role">
+        <option value="cpo">CPO</option>
+        <option value="accountant">Accountant</option>
+        <option value="payroll">Salarisspecialist</option>
+        <option value="hr">HR-directeur</option>
+        <option value="finance">Finance manager</option>
+        <option value="crm">Sales-/CRM-directeur</option>
+        <option value="projects">Projectcontroller</option>
+        <option value="expenses">Expense administrator</option>
+        <option value="manufacturing">Manufacturing planner</option>
+        <option value="commerce">E-commerce manager</option>
+      </select></label>
+    </div>
     <div class="chat-messages" id="chat-messages"></div>
     <div class="chat-suggestions" id="chat-suggestions"></div>
     <form class="chat-input" id="chat-form">

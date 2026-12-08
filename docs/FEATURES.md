@@ -136,9 +136,36 @@ De chat is op iedere pagina beschikbaar en reageert in de gekozen taal. Voorbeel
 - Hoe betrouwbaar is deze conclusie?
 - Toon bewijs.
 
+### Agentmodus
+
+Pulse Agent werkt volledig client-side en gebruikt de lokale PMpulse-dataset. Daardoor blijft de demo functioneel op GitHub Pages, Netlify en andere statische hosting.
+
+Vijf antwoordniveaus:
+
+1. **Kort** — één kernbesluit
+2. **Praktisch** — actiepunten
+3. **Analytisch** — metrics, signalen en bronbewijs
+4. **Strategisch** — kansen, risico's en roadmaprichting
+5. **Executive** — besluitvoorstel, waarde, confidence en MT-vraag
+
+Rolperspectieven:
+
+- CPO
+- Accountant
+- Salarisspecialist
+- HR-directeur
+- Finance manager
+- Sales-/CRM-directeur
+- Projectcontroller
+- Expense administrator
+- Manufacturing planner
+- E-commerce manager
+
+De geselecteerde rol bepaalt automatisch het primaire domein, de analysekant en de actietaal. Niveau en rol worden opgeslagen in de voorkeurencookie.
+
 ## NL/EN
 
-- Taalkeuze in het `ED`-profielmenu
+- Taalkeuze in het `TF`-profielmenu
 - Interface- en dashboardteksten worden vertaald
 - Contextuele AI-antwoorden in de gekozen taal
 - Keuze wordt opgeslagen in de `pmpulse-preferences`-cookie met lokale fallback
@@ -146,7 +173,7 @@ De chat is op iedere pagina beschikbaar en reageert in de gekozen taal. Voorbeel
 ## Light en dark mode
 
 - Licht is de standaard
-- Themawissel in het `ED`-profielmenu
+- Themawissel in het `TF`-profielmenu
 - Dashboard, tabellen, popups, chat, pipeline en journeylagen ondersteunen beide modi
 - Keuze wordt hersteld via cookie bij iedere nieuwe appstart
 

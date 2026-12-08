@@ -73,15 +73,22 @@ Open een domein en klik op **Generate Product Page**. Manufacturing toont **Gene
 
 Gebruik **Kopieer opportunity report** of **Show Evidence**.
 
-## 7. Pulse AI gebruiken
+## 7. Pulse Agent gebruiken
 
-Open de chat via **Vraag Pulse AI**. Voorbeelden:
+Open de chat via het vraagtekenicoon in de topbar. Voorbeelden:
 
 - “Wat zijn de grootste klantproblemen?”
 - “Welke onderwerpen stijgen het snelst?”
 - “Waarom is Manufacturing belangrijk?”
 - “Welke roadmapitems adviseer je?”
 - “Toon bewijs.”
+
+Kies boven de chat:
+
+- **Antwoordniveau**: Kort, Praktisch, Analytisch, Strategisch of Executive
+- **Reageer als**: bijvoorbeeld CPO, Accountant, Salarisspecialist, HR-directeur, Manufacturing planner of E-commerce manager
+
+Pulse Agent gebruikt daarna automatisch het bijbehorende domein, de juiste analysefocus en het geselecteerde detailniveau. De voorkeuren blijven bewaard.
 
 ## 8. Signalen zoeken en filteren
 
@@ -105,7 +112,7 @@ Open **Databronnen** om per connector recordvolume, kwaliteit, laatste sync en s
 
 ## 10. Taal en thema wijzigen
 
-- Klik op de initialen `ED`.
+- Klik op de initialen `TF`.
 - Kies **Taal** om tussen Nederlands en Engels te wisselen.
 - Gebruik **Donkere modus** om dark of light mode in te schakelen.
 - Licht is de standaard. Taal en thema worden in de cookie `pmpulse-preferences` opgeslagen en bij de volgende start hersteld; een lokale fallback ondersteunt directe bestandsweergave.

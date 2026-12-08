@@ -11,6 +11,9 @@ PMpulse is een fictief, volledig interactief customer-intelligenceplatform in ee
 - 13 domeinpagina's voor Entrepreneurs en Accountants
 - Volledige topbarmenustructuur met PMpulse-, Entrepreneurs-, Accountants- en Intelligence-dropdowns
 - Vast gedockte Pulse Agent via het vraagtekenicoon
+- Pulse Agent met 5 antwoordniveaus en 10 specialistische rolperspectieven
+- Volledig client-side agentmodus, geschikt voor statische Netlify-hosting zonder backend
+- PMpulse heartbeat-favicon voor browser-tabbladen
 - Welkomstmodal over de volledig geladen Dashboard-start
 - Profielmenu met taal- en themavoorkeuren
 - Persistente basisinstellingen via `pmpulse-preferences`-cookie en lokale fallback
@@ -37,6 +40,8 @@ npm start
 ```
 
 Open daarna [http://localhost:4173](http://localhost:4173).
+
+Voor Netlify kan de repository direct worden gepubliceerd met de meegeleverde `netlify.toml`.
 
 Het project gebruikt geen runtime-dependencies. De applicatie kan ook rechtstreeks via `index.html` worden geopend.
 
