@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0057b8">
+  <title>Exact Pulse — Customer Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a href="#dashboard" class="brand" aria-label="Exact Pulse">
+        <span class="brand-mark"><i></i><i></i><i></i></span>
+        <span class="brand-name">exact<span>pulse</span></span>
+      </a>
+      <nav class="nav">
+        <p class="nav-label">Workspace</p>
+        <a class="nav-link active" href="#dashboard" data-page="dashboard"></a>
+        <p class="nav-label">Entrepreneurs</p>
+        <div class="nav-group">
+          <a class="nav-link" href="#product/finance" data-page="product/finance"></a>
+          <a class="nav-link" href="#product/crm" data-page="product/crm"></a>
+          <a class="nav-link" href="#product/hr" data-page="product/hr"></a>
+          <a class="nav-link" href="#product/payroll" data-page="product/payroll"></a>
+          <a class="nav-link" href="#product/projects" data-page="product/projects"></a>
+          <a class="nav-link" href="#product/expenses" data-page="product/expenses"></a>
+          <a class="nav-link" href="#product/manufacturing" data-page="product/manufacturing"></a>
+          <a class="nav-link" href="#product/commerce" data-page="product/commerce"></a>
+        </div>
+        <p class="nav-label">Accountants</p>
+        <div class="nav-group">
+          <a class="nav-link" href="#product/accounting-practice" data-page="product/accounting-practice"></a>
+          <a class="nav-link" href="#product/client-management" data-page="product/client-management"></a>
+          <a class="nav-link" href="#product/reporting" data-page="product/reporting"></a>
+          <a class="nav-link" href="#product/compliance" data-page="product/compliance"></a>
+          <a class="nav-link" href="#product/advisory" data-page="product/advisory"></a>
+        </div>
+        <p class="nav-label">Intelligence</p>
+        <a class="nav-link" href="#sources" data-page="sources"></a>
+        <a class="nav-link" href="#signals" data-page="signals"></a>
+        <a class="nav-link" href="#roadmap" data-page="roadmap"></a>
+        <a class="nav-link" href="#trends" data-page="trends"></a>
+        <a class="nav-link" href="#insights" data-page="insights"></a>
+        <a class="nav-link" href="#knowledge" data-page="knowledge"></a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="mini-ai">
+          <span class="ai-orb"></span>
+          <div><strong>Pulse AI</strong><small>7 bronnen verbonden</small></div>
+          <span class="status-dot"></span>
+        </div>
+        <div class="user-card">
+          <div class="avatar">ED</div>
+          <div><strong>Edwin de Vries</strong><small>Chief Product Officer</small></div>
+          <button class="icon-button" id="user-menu" aria-label="Gebruikersmenu">•••</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <button class="icon-button menu-toggle" id="menu-toggle" aria-label="Open menu"></button>
+        <div class="global-search">
+          <span id="search-icon"></span>
+          <input id="global-search" type="search" placeholder="Zoek signalen, trends, producten..." autocomplete="off">
+          <kbd>⌘ K</kbd>
+          <div class="search-results" id="search-results"></div>
+        </div>
+        <div class="top-actions">
+          <span class="live-status"><i></i> Live data</span>
+          <button class="btn btn-sm journey-launch-button" id="journey-launcher" title="Start Manufacturing journey"><span aria-hidden="true">▶</span> <span>Start journey</span></button>
+          <button class="setting-button language-toggle" id="language-toggle" aria-label="Wissel taal"><span>NL</span><i>/</i><span>EN</span></button>
+          <button class="icon-button" id="theme-toggle" aria-label="Schakel donkere modus"></button>
+          <button class="icon-button notification-button" id="notifications" aria-label="Meldingen"></button>
+          <button class="avatar top-avatar" id="profile-button" aria-label="Profiel">ED</button>
+        </div>
+      </header>
+
+      <main id="app" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <button class="chat-launcher" id="chat-launcher" aria-label="Open Pulse AI">
+    <span id="chat-launcher-icon"></span><span>Vraag Pulse AI</span><i></i>
+  </button>
+  <section class="chat-panel" id="chat-panel" aria-label="Pulse AI chat">
+    <header>
+      <div class="chat-title"><span class="ai-orb"></span><div><strong>Pulse AI</strong><small>Uw customer intelligence adviseur</small></div></div>
+      <button class="icon-button" id="chat-close" aria-label="Sluit chat">×</button>
+    </header>
+    <div class="chat-messages" id="chat-messages"></div>
+    <div class="chat-suggestions" id="chat-suggestions"></div>
+    <form class="chat-input" id="chat-form">
+      <input id="chat-input" placeholder="Vraag iets over klantsignalen..." autocomplete="off">
+      <button aria-label="Verzend vraag">↑</button>
+    </form>
+  </section>
+
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <section class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"></section>
+  </div>
+  <div class="journey-layer" id="journey-layer" hidden></div>
+  <div class="journey-balloon" id="journey-balloon" role="dialog" aria-live="polite" hidden></div>
+  <div class="toast-container" id="toasts"></div>
+  <script src="app.js"></script>
+</body>
+</html>
