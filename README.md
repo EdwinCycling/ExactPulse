@@ -74,7 +74,7 @@ Het project gebruikt geen runtime-dependencies. De applicatie kan ook rechtstree
 
 ## Manufacturing showcase
 
-De Manufacturing-pagina bevat een uitgewerkt 08:00-08:30-scenario voor Mark de Jong, Senior Product Manager Manufacturing. De journey laat zien hoe een trend via bewijs wordt vertaald naar:
+De Manufacturing-pagina bevat een uitgewerkt 08:00-08:40-scenario voor Mark de Jong, Senior Product Manager Manufacturing. De journey laat Dashboard, domeinnavigatie, zoeken, Show Evidence, Pulse Agent, AI-analyse, roadmapadvies, databronnen, Intelligence, persoonlijke instellingen en reportgeneratie zien. De kernroute is:
 
 1. Klantprobleem
 2. Signaalbronnen

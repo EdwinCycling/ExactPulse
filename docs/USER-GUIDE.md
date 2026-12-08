@@ -43,14 +43,20 @@ Dit is bedoeld om een roadmapvoorstel richting CPO, MT of developmentteams te on
 
 ## 5. Manufacturing journey starten
 
-Open in de topbar het applicatiemenu via **PMpulse** en kies **Walkthrough Mark de Jong**. Het menu geeft vooraf uitleg over het 08:00–08:30 Manufacturing-scenario. De tour doorloopt:
+Open in de topbar het applicatiemenu via **PMpulse** en kies **Walkthrough Mark de Jong**. Het menu geeft vooraf uitleg over het 08:00–08:40 Manufacturing-scenario. De tour doorloopt:
 
 1. 08:00 Dashboard
-2. 08:05 Trend Analyse
-3. 08:10 Klantvoorbeelden
-4. 08:15 AI Analyse
-5. 08:20 Roadmap Advies
-6. 08:30 Product Opportunity Report
+2. 08:03 Domeinnavigatie
+3. 08:06 Globale zoekfunctie
+4. 08:09 Trendanalyse
+5. 08:12 Klantbewijs
+6. 08:17 Pulse Agent
+7. 08:21 AI-analyse
+8. 08:25 Roadmapadvies
+9. 08:28 Databronnen en vertrouwen
+10. 08:32 Intelligence-overzicht
+11. 08:36 Persoonlijke instellingen
+12. 08:40 Product Opportunity Report
 
 Gebruik **Vorige**, **Volgende** of **Journey sluiten**.
 

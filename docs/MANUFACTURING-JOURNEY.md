@@ -31,7 +31,15 @@ Pulse AI ontdekt vier relevante Manufacturing-trends:
 3. Capaciteitsvragen nemen toe in AI Agent.
 4. Een nieuwe klantgroep gebruikt geavanceerde planning sterker dan verwacht.
 
-### 08:05 — Trendanalyse
+### 08:03 — Domeinnavigatie
+
+Mark navigeert via de topbar naar Manufacturing en ziet het samenhangende ondernemer-domein.
+
+### 08:06 — Globale zoekfunctie
+
+Mark zoekt op werkorderplanning en vindt direct het Manufacturing-domein, signaal en bewijs.
+
+### 08:09 — Trendanalyse
 
 Het thema **Werkorderplanning en capaciteit** bevat:
 
@@ -42,7 +50,7 @@ Het thema **Werkorderplanning en capaciteit** bevat:
 - 14% afname in succesvolle sessies
 - 89% confidence
 
-### 08:10 — Klantvoorbeelden
+### 08:12 — Klantvoorbeelden
 
 Voorbeelden van vragen:
 
@@ -58,13 +66,17 @@ Supportthema's:
 - Onduidelijke capaciteitsconflicten
 - Late signalering van materiaaltekorten
 
-### 08:15 — AI Analyse
+### 08:17 — Pulse Agent
+
+Mark vraagt welke roadmapitems voorgaan. Pulse Agent combineert context, trends en bewijs zonder externe exports.
+
+### 08:21 — AI Analyse
 
 De Manufacturing-analyse concludeert:
 
 > Klanten ervaren niet zozeer problemen met het werkorderobject, maar met capaciteit en herplanning. 73% van de signalen verwijst naar planningsoptimalisatie.
 
-### 08:20 — Roadmapadvies
+### 08:25 — Roadmapadvies
 
 **Manufacturing Planning Assistant**
 
@@ -83,7 +95,19 @@ Kernfunctionaliteit:
 - Meerdere lijnen in één planningsweergave vergelijken
 - Herplanningsactie onderbouwen
 
-### 08:30 — Product Opportunity Report
+### 08:28 — Databronnen & vertrouwen
+
+Mark controleert bronkwaliteit, synchronisatie en traceerbaarheid tot de oorspronkelijke signalen.
+
+### 08:32 — Intelligence-overzicht
+
+Cross-domeininzichten maken portfolio-keuzes en investeringen beter vergelijkbaar.
+
+### 08:36 — Persoonlijke instellingen
+
+Taal, thema en profielvoorkeuren blijven via cookie en lokale fallback behouden.
+
+### 08:40 — Product Opportunity Report
 
 Het conceptreport bevat:
 

@@ -80,7 +80,7 @@ const translations = {
   'Pulse AI analyseerde 17.452 signalen uit zeven bronnen. De drie belangrijkste verschuivingen vragen om aandacht van productteams.':'Pulse AI analyzed 17,452 signals across seven sources. The three most important shifts need attention from product teams.',
   'Bekijk aanbevelingen':'View recommendations','Hoe is dit berekend?':'How is this calculated?','Vraag Pulse AI':'Ask Pulse AI',
   'Mijn profiel':'My profile','Donkere modus':'Dark mode','Accountinstellingen':'Account settings','Uitloggen':'Log out','Taal':'Language',
-  'Start journey':'Start journey','Show Evidence':'Show Evidence','Bekijk Mark’s journey':'View Mark’s journey',
+  'Show Evidence':'Show Evidence',
   'Generate Opportunity Report':'Generate Opportunity Report','Product Opportunity Report':'Product Opportunity Report',
   'Werkorderplanning en capaciteit':'Work order planning and capacity','Stuklijsten inrichten':'BOM setup',
   'Geavanceerde planning adoptie':'Advanced planning adoption','Materiaalbehoefteplanning':'Material requirements planning',
@@ -972,31 +972,61 @@ let activeJourneyTarget=null;
 const journeySteps=[
   {
     time:'08:00', title:'Open Dashboard', target:()=>document.querySelector('.ai-summary'), hash:'#dashboard',
-    text:'Mark de Jong, Senior Product Manager Manufacturing, opent PMpulse. Pulse AI vat 4 prioritaire Manufacturing-trends samen en benoemt werkorderplanning, stuklijsten, capaciteit en geavanceerde planning.',
-    en:'Mark de Jong, Senior Product Manager Manufacturing, opens PMpulse. Pulse AI summarizes four priority trends around work order planning, BOMs, capacity and advanced planning.'
+    text:'Mark de Jong, Senior Product Manager Manufacturing, opent PMpulse. Eén cockpit toont de belangrijkste signalen, prioriteiten en kansen zonder losse rapporten of tabbladen.',
+    en:'Mark de Jong, Senior Product Manager Manufacturing, opens PMpulse. One cockpit shows the most important signals, priorities and opportunities without disconnected reports or tabs.'
   },
   {
-    time:'08:05', title:'Trend Analyse', target:()=>document.querySelectorAll('#app .section-grid')[0]?.querySelectorAll('.card')[1], hash:'#product/manufacturing',
+    time:'08:03', title:'Domeinnavigatie', target:()=>document.querySelector('#exact-mega-menu .mega-menu-columns section:last-child')||document.getElementById('exact-mega-menu'), hash:'#dashboard', mega:true,
+    text:'Mark navigeert via Entrepreneurs rechtstreeks naar Finance, HR, Projects, Expenses, Manufacturing en Commerce. De portal spreekt de taal van productdomeinen, niet van losse tools.',
+    en:'Mark navigates through Entrepreneurs directly to Finance, HR, Projects, Expenses, Manufacturing and Commerce. The portal speaks the language of product domains, not disconnected tools.'
+  },
+  {
+    time:'08:06', title:'Zoek & vind', target:()=>document.getElementById('search-popover'), hash:'#dashboard', search:true,
+    text:'Met globale zoek vindt Mark meteen Manufacturing, werkorderplanning en alle onderliggende signalen. Eén vraag brengt hem zonder handmatig filterschillen naar het juiste bewijs.',
+    en:'Global search immediately brings Mark to Manufacturing, work order planning and all underlying signals. One query takes him to the evidence without manually rebuilding filters.'
+  },
+  {
+    time:'08:09', title:'Trend Analyse', target:()=>document.querySelectorAll('#app .section-grid')[0]?.querySelectorAll('.card')[1], hash:'#product/manufacturing',
     text:'Werkorderplanning stijgt met 37%. De trend valt op omdat ideeën, supportvragen, AI-vragen én de afname in succesvolle planningssessies dezelfde richting laten zien.',
     en:'Work order planning rises 37%. The trend stands out because ideas, support, AI questions and a decline in successful planning sessions all point in the same direction.'
   },
   {
-    time:'08:10', title:'Klantvoorbeelden', target:()=>document.querySelector('#modal .explanation-grid .card')||document.getElementById('modal'), hash:'#product/manufacturing', evidence:true,
+    time:'08:12', title:'Klantbewijs', target:()=>document.querySelector('#modal .explanation-grid .card')||document.getElementById('modal'), hash:'#product/manufacturing', evidence:true,
     text:'Show Evidence koppelt 127 ideeën, 48 supportcases, 382 AI-vragen, 16.000 gebruikssessies en echte klantmails rechtstreeks aan de conclusie.',
     en:'Show Evidence connects 127 ideas, 48 support cases, 382 AI questions, 16,000 usage sessions and customer emails directly to the conclusion.'
   },
   {
-    time:'08:15', title:'AI Analyse', target:()=>document.querySelectorAll('#app .section-grid')[1]?.querySelector('.card'), hash:'#product/manufacturing',
+    time:'08:17', title:'Vraag Pulse Agent', target:()=>document.getElementById('chat-panel'), hash:'#product/manufacturing', agent:true,
+    text:'Mark vraagt Pulse Agent welke roadmapitems voorgaan. De agent combineert PMpulse-context, trends en bewijs tot een direct antwoord — zonder promptkennis of extra export.',
+    en:'Mark asks Pulse Agent which roadmap items should lead. The agent combines PMpulse context, trends and evidence into a direct answer without prompt expertise or exports.'
+  },
+  {
+    time:'08:21', title:'AI Analyse', target:()=>document.querySelectorAll('#app .section-grid')[1]?.querySelector('.card'), hash:'#product/manufacturing',
     text:'Pulse AI concludeert: het probleem zit niet zozeer in werkorders, maar in capaciteit en herplanning. 73% van alle Manufacturing-signalen verwijst naar planningsoptimalisatie.',
     en:'Pulse AI concludes that the issue is capacity and replanning rather than work orders themselves. 73% of Manufacturing signals refer to planning optimization.'
   },
   {
-    time:'08:20', title:'Roadmap Advies', target:()=>document.querySelector('#app .recommendation-list.card-body .recommendation'), hash:'#product/manufacturing',
+    time:'08:25', title:'Roadmap Advies', target:()=>document.querySelector('#app .recommendation-list.card-body .recommendation'), hash:'#product/manufacturing',
     text:'Aanbeveling: Manufacturing Planning Assistant. Hoge impact en 89% confidence, onderbouwd met ideeën, AI-vragen, supportcases en 16.000 productiesessies.',
     en:'Recommendation: Manufacturing Planning Assistant. High impact and 89% confidence, supported by ideas, AI questions, support cases and 16,000 production sessions.'
   },
   {
-    time:'08:30', title:'Product Opportunity Report', target:()=>document.querySelector('#modal .generated-columns section')||document.getElementById('modal'), hash:'#product/manufacturing', report:true,
+    time:'08:28', title:'Databronnen & vertrouwen', target:()=>document.querySelector('#app .kpi-grid .kpi-card:nth-child(2)')||document.querySelector('#app .card'), hash:'#sources',
+    text:'Mark controleert bronkwaliteit, laatste synchronisatie en traceerbaarheid. Zo blijft de route van een AI-aanbeveling tot de oorspronkelijke signaalbron controleerbaar.',
+    en:'Mark validates source quality, latest synchronization and traceability. The path from AI recommendation to original source remains auditable.'
+  },
+  {
+    time:'08:32', title:'Intelligence overzicht', target:()=>document.querySelector('#app .signal-feed .signal-card')||document.querySelector('#app .card'), hash:'#insights',
+    text:'In AI Insights ziet Mark cross-domeinpatronen en samenhang die een individuele dashboardkaart niet toont. Dat maakt portfolio-keuzes en investeringen beter vergelijkbaar.',
+    en:'AI Insights shows cross-domain patterns and relationships that one dashboard card cannot reveal. This makes portfolio choices and investments easier to compare.'
+  },
+  {
+    time:'08:36', title:'Persoonlijke instellingen', target:()=>document.getElementById('profile-menu'), hash:'#dashboard', profile:true,
+    text:'Taal, donkere modus en profielvoorkeuren blijven bewaard. PMpulse start hierdoor elke ochtend in de gewenste werkwijze, zonder opnieuw in te richten.',
+    en:'Language, dark mode and profile preferences persist. PMpulse starts every morning in the preferred way of working without setup.'
+  },
+  {
+    time:'08:40', title:'Product Opportunity Report', target:()=>document.querySelector('#modal .generated-columns section')||document.getElementById('modal'), hash:'#product/manufacturing', report:true,
     text:'Mark genereert een concept report voor CPO, MT en development: probleem, bewijs, trends, klantsegmenten, roadmap, impact en een ROI-indicatie van €1,8M.',
     en:'Mark generates a concept report for the CPO, leadership and development: problem, evidence, trends, customer segments, roadmap, impact and €1.8M annual value.'
   }
@@ -1022,8 +1052,22 @@ async function showJourneyStep(index) {
   const step=journeySteps[index];
   await setJourneyRoute(step.hash);
   closeModal();
+  closeMegaMenu();
+  closeSearchPopover();
+  if(!step.agent)closeChat();
+  if(step.mega)toggleMegaMenu('entrepreneurs',document.getElementById('open-entrepreneurs'));
+  if(step.search){
+    openSearchPopover();
+    document.getElementById('global-search').value='Werkorderplanning';
+    searchGlobal('Werkorderplanning');
+  }
   if(step.evidence)openProblemModal(getDomainProblems('Manufacturing')[0],'sources');
   if(step.report)generateProductPage('Manufacturing');
+  if(step.agent){
+    openChat();
+    await sendChat('Welke roadmap items adviseer je voor Manufacturing?');
+  }
+  if(step.profile)toggleProfileMenu();
   await sleep(40);
   const target=step.target();
   if(!target)return finishJourney();
@@ -1091,6 +1135,10 @@ function finishJourney() {
   document.getElementById('journey-balloon').hidden=true;
   document.querySelectorAll('.journey-highlight').forEach(el=>el.classList.remove('journey-highlight'));
   closeModal();
+  closeMegaMenu();
+  closeSearchPopover();
+  closeProfileMenu();
+  closeChat();
 }
 window.addEventListener('resize',()=>{if(activeJourneyTarget&&document.getElementById('journey-balloon').hidden===false)positionJourneyBalloon(activeJourneyTarget);});
 
